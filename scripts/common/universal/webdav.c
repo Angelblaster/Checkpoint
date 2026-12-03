@@ -129,9 +129,9 @@ void init_paths(void)
         strcpy(g_platform, "3ds");
     }
     char line[PATHN + 64];
-    sprintf(line, "webdav sync (%s)", g_platform);
+    sprintf(line, "WebDAV 동기화 (%s)", g_platform);
     script_log(line);
-    sprintf(line, "config: %s", g_cfg_dir);
+    sprintf(line, "설정 폴더: %s", g_cfg_dir);
     script_log(line);
     free(root);
 }
@@ -484,22 +484,22 @@ int url_add(char* dst, char* segment, int limit)
 void seal_error_text(int rc, char* dst)
 {
     if (rc == -5) {
-        strcpy(dst, "Wrong passphrase, or this vault was\nsealed on a different console.");
+        strcpy(dst, "암호가 틀렸거나, 다른 본체에서\n만든 보관 파일입니다.");
     }
     else if (rc == -4) {
-        strcpy(dst, "This console would not give up a key\nand the vault has no passphrase.");
+        strcpy(dst, "본체에서 키를 받지 못했고\n보관 파일에 암호도 없습니다.");
     }
     else if (rc == -2) {
-        strcpy(dst, "This vault was written by a newer\nversion of Checkpoint.");
+        strcpy(dst, "더 새로운 버전의 Checkpoint로\n만든 보관 파일입니다.");
     }
     else if (rc == -3) {
-        strcpy(dst, "Out of memory.");
+        strcpy(dst, "메모리가 부족합니다.");
     }
     else if (rc == -6) {
-        strcpy(dst, "This console would not produce the\nrandom bytes needed to seal a vault.");
+        strcpy(dst, "보관 파일 봉인에 필요한 난수를\n본체에서 만들지 못했습니다.");
     }
     else {
-        sprintf(dst, "The vault could not be read (%d).", rc);
+        sprintf(dst, "보관 파일을 읽을 수 없습니다 (%d).", rc);
     }
 }
 
@@ -515,19 +515,19 @@ int vault_write(void)
     ok     = ok && json_append(json, "\",\"password\":\"", g_pw, VAULTN);
     ok     = ok && json_append(json, "\"}", "", VAULTN);
     if (!ok) {
-        script_log("the server details do not fit the vault document buffer");
-        gui_message("Those server details are too long to\nstore. This is a bug — please report it.");
+        script_log("서버 정보가 보관 파일 버퍼에 들어가지 않음");
+        gui_message("서버 정보가 너무 길어서 저장할 수\n없습니다. 버그이니 제보해 주십시오.");
         return 0;
     }
 
     char* blob = NULL;
     int bn     = 0;
-    gui_status("Sealing the server details...");
+    gui_status("서버 정보를 암호화하는 중...");
     int rc = device_seal(json, strlen(json), g_pass, &blob, &bn);
     if (rc != 0) {
         char msg[160];
         seal_error_text(rc, msg);
-        script_log("device_seal failed");
+        script_log("device_seal 실패");
         gui_message(msg);
         return 0;
     }
@@ -536,23 +536,23 @@ int vault_write(void)
     FILE* f = fopen(g_vault_path, "wb");
     if (f == NULL) {
         free(blob);
-        script_log("could not open webdav.vault for writing");
-        gui_message("Could not write config/webdav.vault.");
+        script_log("webdav.vault를 쓰기용으로 열 수 없음");
+        gui_message("config/webdav.vault를 쓸 수 없습니다.");
         return 0;
     }
     int wrote = fwrite(blob, 1, bn, f);
     fclose(f);
     free(blob);
     if (wrote != bn) {
-        script_log("webdav.vault was written short");
-        gui_message("config/webdav.vault was written short.\nThe SD card may be full.");
+        script_log("webdav.vault가 일부만 기록됨");
+        gui_message("config/webdav.vault가 일부만 기록되었습니다.\nSD 카드 용량이 부족할 수 있습니다.");
         return 0;
     }
     if (g_pass[0] != '\0') {
-        script_log("vault sealed (console key + passphrase)");
+        script_log("보관 파일 봉인 완료 (본체 키 + 암호)");
     }
     else {
-        script_log("vault sealed (console key)");
+        script_log("보관 파일 봉인 완료 (본체 키)");
     }
     return 1;
 }
@@ -574,8 +574,8 @@ int vault_read(void)
     int needs = seal_needs_passphrase(raw, n);
     if (needs < 0) {
         free(raw);
-        script_log("webdav.vault is not a sealed file");
-        gui_message("config/webdav.vault is damaged.\nDelete it to set the server up again.");
+        script_log("webdav.vault가 봉인된 파일이 아님");
+        gui_message("config/webdav.vault가 손상되었습니다.\n삭제한 뒤 서버를 다시 설정하십시오.");
         return -1;
     }
 
@@ -589,15 +589,15 @@ int vault_read(void)
     while (tries < 3) {
         g_pass[0] = '\0';
         if (needs == 1) {
-            gui_keyboard(g_pass, "WebDAV passphrase", PASSN);
+            gui_keyboard(g_pass, "WebDAV 암호", PASSN);
             if (g_pass[0] == '\0') {
                 free(raw);
-                script_log("cancelled at the passphrase prompt");
+                script_log("암호 입력에서 취소함");
                 return -1;
             }
         }
 
-        gui_status("Opening the credential vault...");
+        gui_status("인증 정보 보관 파일을 여는 중...");
         rc = device_unseal(raw, n, g_pass, &json, &jn);
         if (rc == 0) {
             break;
@@ -608,13 +608,13 @@ int vault_read(void)
         if (rc != -5 || needs != 1 || tries == 3) {
             break;
         }
-        gui_message("That passphrase did not open the vault.\nTry again.");
+        gui_message("그 암호로는 보관 파일을 열 수 없습니다.\n다시 입력하십시오.");
     }
     free(raw);
     if (rc != 0) {
         char msg[160];
         seal_error_text(rc, msg);
-        script_log("device_unseal failed");
+        script_log("device_unseal 실패");
         gui_message(msg);
         return -1;
     }
@@ -628,11 +628,11 @@ int vault_read(void)
     json_delete(v);
 
     if (g_base[0] == '\0') {
-        script_log("the vault opened but carries no url");
-        gui_message("The vault opened but has no server URL.\nDelete config/webdav.vault to set the\nserver up again.");
+        script_log("보관 파일을 열었지만 url이 없음");
+        gui_message("보관 파일을 열었지만 서버 URL이 없습니다.\nconfig/webdav.vault를 삭제한 뒤\n서버를 다시 설정하십시오.");
         return -1;
     }
-    script_log("vault opened");
+    script_log("보관 파일 열림");
     return 1;
 }
 
@@ -647,8 +647,8 @@ int normalize_base(void)
         g_base[n] = '\0';
     }
     if (strncmp(g_base, "http://", 7) != 0 && strncmp(g_base, "https://", 8) != 0) {
-        script_log("the server URL has no http:// or https:// scheme");
-        gui_message("The server URL must start with\nhttp:// or https://");
+        script_log("서버 URL에 http:// 또는 https://가 없음");
+        gui_message("서버 URL은 http:// 또는\nhttps://로 시작해야 합니다.");
         return 0;
     }
     return 1;
@@ -664,17 +664,17 @@ int ask_new_passphrase(void)
 {
     char first[PASSN];
     char again[PASSN];
-    gui_keyboard(first, "New passphrase (8+ characters)", PASSN);
+    gui_keyboard(first, "새 암호 (8자 이상)", PASSN);
     if (first[0] == '\0') {
         return 0;
     }
     if (strlen(first) < 8) {
-        gui_message("That passphrase is too short.\nUse at least 8 characters — a short one\nis guessed in seconds by anyone holding\nthe file.");
+        gui_message("암호가 너무 짧습니다.\n8자 이상으로 정하십시오. 짧은 암호는\n파일을 가진 사람이 몇 초 만에\n알아낼 수 있습니다.");
         return 0;
     }
-    gui_keyboard(again, "Type it again", PASSN);
+    gui_keyboard(again, "암호를 한 번 더 입력", PASSN);
     if (strcmp(first, again) != 0) {
-        gui_message("The two passphrases did not match.\nNothing was changed.");
+        gui_message("두 암호가 일치하지 않습니다.\n아무것도 바꾸지 않았습니다.");
         return 0;
     }
     strcpy(g_pass, first);
@@ -695,8 +695,8 @@ int import_plain_config(void)
     free(raw);
     if (!json_is_valid(root) || !json_is_object(root)) {
         json_delete(root);
-        script_log("webdav.json is not valid JSON");
-        gui_message("config/webdav.json is not valid JSON.\nIt was ignored.");
+        script_log("webdav.json이 올바른 JSON이 아님");
+        gui_message("config/webdav.json이 올바른 JSON 파일이\n아니어서 무시했습니다.");
         return 0;
     }
     jget(root, "url", g_base, URLN);
@@ -705,11 +705,11 @@ int import_plain_config(void)
     json_delete(root);
 
     if (g_base[0] == '\0') {
-        script_log("webdav.json has no url");
-        gui_message("config/webdav.json has no \"url\".");
+        script_log("webdav.json에 url이 없음");
+        gui_message("config/webdav.json에 \"url\" 항목이 없습니다.");
         return 0;
     }
-    script_log("server details read from webdav.json");
+    script_log("webdav.json에서 서버 정보를 읽음");
     return 1;
 }
 
@@ -720,21 +720,21 @@ int import_plain_config(void)
  * is stated rather than discovered by a URL that silently loses its tail. */
 int ask_server_details(void)
 {
-    gui_message("Enter your WebDAV server details.\n\nOn 3DS the keyboard stops at 63\ncharacters. For a longer URL, put\n{\"url\":\"...\",\"user\":\"...\",\n\"password\":\"...\"} in\nconfig/webdav.json and run this again.");
+    gui_message("WebDAV 서버 정보를 입력하십시오.\n\n3DS에서는 키보드로 63자까지만 입력할 수\n있습니다. URL이 더 길면\n{\"url\":\"...\",\"user\":\"...\",\n\"password\":\"...\"} 내용을\nconfig/webdav.json에 넣고 다시 실행하십시오.");
 
     char buf[URLN];
-    gui_keyboard(buf, "WebDAV URL (https://...)", URLN);
+    gui_keyboard(buf, "WebDAV 주소 (https://...)", URLN);
     if (buf[0] == '\0') {
         return 0;
     }
     strncpy(g_base, buf, URLN - 1);
     g_base[URLN - 1] = '\0';
 
-    gui_keyboard(buf, "Username", USERN);
+    gui_keyboard(buf, "사용자 이름", USERN);
     strncpy(g_user, buf, USERN - 1);
     g_user[USERN - 1] = '\0';
 
-    gui_keyboard(buf, "Password or app password", PWN);
+    gui_keyboard(buf, "비밀번호 또는 앱 비밀번호", PWN);
     strncpy(g_pw, buf, PWN - 1);
     g_pw[PWN - 1] = '\0';
     return 1;
@@ -753,7 +753,7 @@ int vault_setup(void)
         have = ask_server_details();
     }
     if (!have) {
-        script_log("no server details entered");
+        script_log("서버 정보를 입력하지 않음");
         return 0;
     }
     if (!normalize_base()) {
@@ -764,7 +764,7 @@ int vault_setup(void)
      * doing, so the honest trade-off is put to them here rather than buried in
      * a menu. Both branches are real answers — the default is not a mistake. */
     g_pass[0] = '\0';
-    if (gui_confirm("Protect the saved password with a\npassphrase, typed on every run?\n\nWithout one it is still encrypted and\ntied to this console, but other homebrew\nhere could unseal it.")) {
+    if (gui_confirm("저장된 비밀번호를 암호로 보호하시겠습니까?\n(실행할 때마다 암호를 입력합니다)\n\n암호가 없어도 암호화되어 이 본체에\n묶이지만, 이 본체의 다른 홈브류가\n풀어 볼 수 있습니다.")) {
         ask_new_passphrase();
     }
 
@@ -776,8 +776,8 @@ int vault_setup(void)
      * config file quietly vanishing from the SD card looks like a bug. */
     if (sd_exists(g_plain_path)) {
         remove(g_plain_path);
-        script_log("config/webdav.json deleted (its contents are in the vault)");
-        gui_message("Server details moved into\nconfig/webdav.vault (encrypted, tied to\nthis console).\n\nconfig/webdav.json has been deleted —\nit held your password in the clear.");
+        script_log("config/webdav.json 삭제함 (내용은 보관 파일에 있음)");
+        gui_message("서버 정보를 config/webdav.vault로\n옮겼습니다 (암호화되어 이 본체에 묶임).\n\nconfig/webdav.json에는 비밀번호가 평문으로\n들어 있었으므로 삭제했습니다.");
     }
     return 1;
 }
@@ -851,34 +851,34 @@ int dav_call(char* method, char* url, char* extra, char* body)
 void dav_explain(int st, char* dst)
 {
     if (st == 401) {
-        strcpy(dst, "The server refused the username or\npassword (401).\n\nIf your server offers app passwords,\nuse one here.");
+        strcpy(dst, "서버가 사용자 이름이나 비밀번호를\n거부했습니다 (401).\n\n서버가 앱 비밀번호를 지원하면\n앱 비밀번호를 쓰십시오.");
     }
     else if (st == 403) {
-        strcpy(dst, "The server accepted the login but\nforbade the request (403). Check that\nthis account may write to that folder.");
+        strcpy(dst, "서버가 로그인은 받았지만 요청을\n거부했습니다 (403). 이 계정에 그 폴더\n쓰기 권한이 있는지 확인하십시오.");
     }
     else if (st == 404) {
-        strcpy(dst, "The server has nothing at that URL (404).\nCheck the path — for Nextcloud it ends\nwith /remote.php/dav/files/<username>");
+        strcpy(dst, "그 URL에 아무것도 없습니다 (404).\n경로를 확인하십시오. Nextcloud는 끝이\n/remote.php/dav/files/<사용자명>입니다.");
     }
     else if (st == 405) {
-        strcpy(dst, "The server answered, but that URL does\nnot speak WebDAV (405).");
+        strcpy(dst, "서버가 응답했지만 그 URL은\nWebDAV를 지원하지 않습니다 (405).");
     }
     else if (st == 301 || st == 302 || st == 307 || st == 308) {
-        strcpy(dst, "The server redirected the request.\nUse the address it redirects to —\nuploads do not follow redirects.");
+        strcpy(dst, "서버가 요청을 다른 주소로 넘겼습니다.\n넘겨받은 주소를 사용하십시오.\n업로드는 리디렉션을 따라가지 않습니다.");
     }
     else if (st == 507) {
-        strcpy(dst, "The server is out of space (507).");
+        strcpy(dst, "서버 저장 공간이 부족합니다 (507).");
     }
     else if (st == -1) {
-        strcpy(dst, "No HTTP support is available.");
+        strcpy(dst, "HTTP 기능을 사용할 수 없습니다.");
     }
     else if (st == -2) {
-        strcpy(dst, "The answer did not fit in memory.");
+        strcpy(dst, "서버 응답이 너무 커서 메모리에 담을 수 없습니다.");
     }
     else if (st < 0) {
-        sprintf(dst, "The server could not be reached\n(transfer error %d). Check Wi-Fi and\nthe address.", st);
+        sprintf(dst, "서버에 연결할 수 없습니다\n(전송 오류 %d). Wi-Fi와 주소를\n확인하십시오.", st);
     }
     else {
-        sprintf(dst, "The server answered HTTP %d.", st);
+        sprintf(dst, "서버 응답: HTTP %d.", st);
     }
 }
 
@@ -909,7 +909,7 @@ int dav_mkcol(char* url)
         return 1;
     }
     char line[128];
-    sprintf(line, "MKCOL failed (%d)", st);
+    sprintf(line, "MKCOL 실패 (%d)", st);
     script_log(line);
     return 0;
 }
@@ -957,7 +957,7 @@ int dav_list(char* url, char** names, int max)
             free(body);
         }
         char line[96];
-        sprintf(line, "PROPFIND failed (%d)", st);
+        sprintf(line, "PROPFIND 실패 (%d)", st);
         script_log(line);
         return -1;
     }
@@ -1046,7 +1046,7 @@ int dav_put(char* path, char* url)
     }
     char line[96];
     /* negative = transport error, positive = the status the server sent */
-    sprintf(line, "  upload rejected (code %d)", st);
+    sprintf(line, "  업로드 거부됨 (코드 %d)", st);
     script_log(line);
     return 0;
 }
@@ -1060,7 +1060,7 @@ int dav_get(char* url, char* path)
 {
     char* out = NULL;
     int n     = 0;
-    progress_note("downloading");
+    progress_note("다운로드 중");
     int st = web_request("GET", url, g_auth, "", 0, &out, &n, NULL);
     if (st != 200 || out == NULL || n <= 0) {
         if (out != NULL) {
@@ -1068,13 +1068,13 @@ int dav_get(char* url, char* path)
         }
         char msg[200];
         if (st == -2) {
-            strcpy(msg, "That backup is too big to download on\nthis console.");
+            strcpy(msg, "이 백업은 너무 커서 이 본체에서\n다운로드할 수 없습니다.");
         }
         else {
             dav_explain(st, msg);
         }
         char line[96];
-        sprintf(line, "  download failed (code %d)", st);
+        sprintf(line, "  다운로드 실패 (코드 %d)", st);
         script_log(line);
         gui_message(msg);
         return 0;
@@ -1083,8 +1083,8 @@ int dav_get(char* url, char* path)
     FILE* f = fopen(path, "wb");
     if (f == NULL) {
         free(out);
-        script_log("  could not open the temporary file for writing");
-        gui_message("Could not write to the SD card.");
+        script_log("  임시 파일을 쓰기용으로 열 수 없음");
+        gui_message("SD 카드에 쓸 수 없습니다.");
         return 0;
     }
     int wrote = fwrite(out, 1, n, f);
@@ -1092,8 +1092,8 @@ int dav_get(char* url, char* path)
     free(out);
     if (wrote != n) {
         remove(path);
-        script_log("  the temporary file was written short");
-        gui_message("The download could not be saved.\nThe SD card may be full.");
+        script_log("  임시 파일이 일부만 기록됨");
+        gui_message("다운로드한 파일을 저장할 수 없습니다.\nSD 카드 용량이 부족할 수 있습니다.");
         return 0;
     }
     return 1;
@@ -1103,18 +1103,18 @@ int dav_get(char* url, char* path)
  * answered as a WebDAV collection. */
 int dav_test(void)
 {
-    gui_status("Testing the connection...");
-    script_log("testing the connection");
+    gui_status("연결을 확인하는 중...");
+    script_log("연결 확인 중");
     int st     = 0;
     char* body = dav_propfind(g_base, "0", &st);
     if (body != NULL) {
         free(body);
     }
     char line[96];
-    sprintf(line, "PROPFIND on the base url answered %d", st);
+    sprintf(line, "기본 URL PROPFIND 응답: %d", st);
     script_log(line);
     if (st == 207) {
-        gui_message("The server answered. The URL, username\nand password all work.");
+        gui_message("서버가 응답했습니다. URL, 사용자 이름,\n비밀번호 모두 정상입니다.");
         return 1;
     }
     char msg[200];
@@ -1131,24 +1131,24 @@ int ensure_sync_root(void)
     strncpy(url, g_base, URLBUFN - 1);
     url[URLBUFN - 1] = '\0';
 
-    progress_note("preparing the server folder");
+    progress_note("서버 폴더 준비 중");
     if (!url_add(url, "Checkpoint", URLBUFN)) {
-        gui_message("The server URL is too long.");
+        gui_message("서버 URL이 너무 깁니다.");
         return 0;
     }
     if (!dav_mkcol(url)) {
-        gui_message("Could not create the \"Checkpoint\"\nfolder on the server.");
+        gui_message("서버에 \"Checkpoint\" 폴더를\n만들 수 없습니다.");
         return 0;
     }
     /* every console keeps its backups in its own subfolder, so a 3DS and a
      * Switch syncing to the same server never mix titles up */
     if (!url_add(url, g_platform, URLBUFN)) {
-        gui_message("The server URL is too long.");
+        gui_message("서버 URL이 너무 깁니다.");
         return 0;
     }
     if (!dav_mkcol(url)) {
         char msg[128];
-        sprintf(msg, "Could not create the\n\"Checkpoint/%s\" folder on the server.", g_platform);
+        sprintf(msg, "서버에\n\"Checkpoint/%s\" 폴더를 만들 수 없습니다.", g_platform);
         gui_message(msg);
         return 0;
     }
@@ -1186,12 +1186,12 @@ int upload_backup(char* titleName, char* backupPath, char* backupName, char* tit
     progress_note(backupName);
     if (zip_dir(backupPath, g_tmp_zip) != 0) {
         remove(g_tmp_zip);
-        script_log("  zip failed (out of space, or cancelled)");
+        script_log("  압축 실패 (공간 부족 또는 취소)");
         return 0;
     }
     int zbytes = file_size(g_tmp_zip);
     if (zbytes > 0) {
-        sprintf(st, "  zipped %d KB", zbytes / 1024);
+        sprintf(st, "  압축 완료 %d KB", zbytes / 1024);
         script_log(st);
     }
 
@@ -1208,15 +1208,15 @@ int upload_backup(char* titleName, char* backupPath, char* backupName, char* tit
         ok = dav_put(g_tmp_zip, url);
     }
     else {
-        script_log("  the backup's URL would be too long");
+        script_log("  백업 URL이 너무 길어짐");
     }
     remove(g_tmp_zip);
 
     if (ok) {
-        script_log("  uploaded");
+        script_log("  업로드 완료");
     }
     else {
-        script_log("  UPLOAD FAILED");
+        script_log("  업로드 실패");
     }
     return ok;
 }
@@ -1240,12 +1240,12 @@ int upload_title(int idx, int* done, int* skipped, int* failed, int lvl)
     }
 
     char st[512];
-    sprintf(st, "== %s (%d backup(s))", name, d->count);
+    sprintf(st, "== %s (백업 %d개)", name, d->count);
     script_log(st);
 
     char turl[URLBUFN];
     if (!title_url(name, turl, URLBUFN) || !dav_mkcol(turl)) {
-        script_log("  could not create the title's folder on the server");
+        script_log("  서버에 타이틀 폴더를 만들 수 없음");
         *failed = *failed + d->count;
         delete_directory(d);
         free(base);
@@ -1274,7 +1274,7 @@ int upload_title(int idx, int* done, int* skipped, int* failed, int lvl)
         sprintf(zipName, "%s.zip", safe);
 
         if (name_in(remote, rn, zipName)) {
-            sprintf(st, "- %s / %s (already there)", name, bname);
+            sprintf(st, "- %s / %s (이미 있음)", name, bname);
             script_log(st);
             *skipped = *skipped + 1;
         }
@@ -1317,7 +1317,7 @@ int collect_titles_with_backups(char** names, int* idxs, int max)
     int total = titles_count();
     int n     = 0;
     int i;
-    progress_note("looking for titles with backups");
+    progress_note("백업이 있는 타이틀을 찾는 중");
     for (i = 0; i < total && n < max; i++) {
         if (title_has_save(i) && title_has_backups(i)) {
             idxs[n]  = i;
@@ -1337,12 +1337,12 @@ void upload_one_backup(int* done, int* failed)
     char* names[MAX_PICK];
     int n = collect_titles_with_backups(names, idxs, MAX_PICK);
     if (n == 0) {
-        script_log("no title on this console has a backup to upload");
-        gui_message("No backups found on the SD card to\nupload.");
+        script_log("업로드할 백업이 있는 타이틀이 없음");
+        gui_message("SD 카드에 업로드할 백업이\n없습니다.");
         return;
     }
 
-    int tpick = gui_pick_one("Pick a title", names, n);
+    int tpick = gui_pick_one("타이틀 선택", names, n);
     if (tpick >= 0) {
         int idx             = idxs[tpick];
         char* base          = title_backup_path(idx, 0);
@@ -1356,7 +1356,7 @@ void upload_one_backup(int* done, int* failed)
                 basename_of(d->files[k], tmp, NAMEN);
                 bnames[k] = strdup(tmp);
             }
-            int bpick = gui_pick_one("Pick a backup", bnames, bn);
+            int bpick = gui_pick_one("백업 선택", bnames, bn);
             if (bpick >= 0) {
                 char turl[URLBUFN];
                 if (title_url(names[tpick], turl, URLBUFN) && dav_mkcol(turl)) {
@@ -1368,8 +1368,8 @@ void upload_one_backup(int* done, int* failed)
                     }
                 }
                 else {
-                    script_log("could not create the title's folder on the server");
-                    gui_message("Could not create that title's folder on\nthe server.");
+                    script_log("서버에 타이틀 폴더를 만들 수 없음");
+                    gui_message("서버에 해당 타이틀의 폴더를\n만들 수 없습니다.");
                     *failed = *failed + 1;
                 }
             }
@@ -1443,7 +1443,7 @@ int restore_backup(int idx, char* titleName, char* titleUrl, char* zipName)
     strncpy(url, titleUrl, URLBUFN - 1);
     url[URLBUFN - 1] = '\0';
     if (!url_add(url, zipName, URLBUFN)) {
-        script_log("  the backup's URL would be too long");
+        script_log("  백업 URL이 너무 길어짐");
         return 0;
     }
 
@@ -1452,7 +1452,7 @@ int restore_backup(int idx, char* titleName, char* titleUrl, char* zipName)
     }
     int zbytes = file_size(g_tmp_zip);
     if (zbytes > 0) {
-        sprintf(st, "  downloaded %d KB", zbytes / 1024);
+        sprintf(st, "  다운로드 완료 %d KB", zbytes / 1024);
         script_log(st);
     }
 
@@ -1473,8 +1473,8 @@ int restore_backup(int idx, char* titleName, char* titleUrl, char* zipName)
 
     if (sd_mkdirs(dest) != 0) {
         remove(g_tmp_zip);
-        script_log("  could not create the backup folder on SD");
-        gui_message("Could not create the backup folder on\nthe SD card.");
+        script_log("  SD에 백업 폴더를 만들 수 없음");
+        gui_message("SD 카드에 백업 폴더를\n만들 수 없습니다.");
         return 0;
     }
 
@@ -1482,12 +1482,12 @@ int restore_backup(int idx, char* titleName, char* titleUrl, char* zipName)
     int rc = unzip(g_tmp_zip, dest);
     remove(g_tmp_zip);
     if (rc != 0) {
-        script_log("  unzip failed (damaged file, out of space, or cancelled)");
-        gui_message("The downloaded backup could not be\nunpacked.");
+        script_log("  압축 해제 실패 (파일 손상, 공간 부족 또는 취소)");
+        gui_message("다운로드한 백업의\n압축을 풀 수 없습니다.");
         return 0;
     }
 
-    sprintf(st, "  unpacked into %s", dest);
+    snprintf(st, 512, "  압축 해제 위치: %s", dest);
     script_log(st);
     return 1;
 }
@@ -1501,17 +1501,17 @@ int restore_backup(int idx, char* titleName, char* titleUrl, char* zipName)
  * is nowhere to put its save. */
 void restore_flow(int* done, int* failed)
 {
-    gui_status("Reading the server...");
-    progress_note("listing the server");
+    gui_status("서버 목록을 읽는 중...");
+    progress_note("서버 목록 읽는 중");
     char* remote[MAX_PICK];
     int rn = dav_list(g_sync, remote, MAX_PICK);
     if (rn < 0) {
-        gui_message("Could not list the backups on the\nserver.");
+        gui_message("서버의 백업 목록을\n읽을 수 없습니다.");
         return;
     }
     if (rn == 0) {
-        script_log("the server holds no backups for this console yet");
-        gui_message("There are no backups on the server for\nthis console yet.");
+        script_log("서버에 이 본체의 백업이 아직 없음");
+        gui_message("서버에 이 본체의 백업이\n아직 없습니다.");
         return;
     }
 
@@ -1537,12 +1537,12 @@ void restore_flow(int* done, int* failed)
     free_names(remote, rn);
 
     if (n == 0) {
-        script_log("no title on the server is installed on this console");
-        gui_message("The server has backups, but none of\nthose titles are installed on this\nconsole.");
+        script_log("서버에 있는 타이틀 중 이 본체에 설치된 것이 없음");
+        gui_message("서버에 백업이 있지만, 그 타이틀 중\n이 본체에 설치된 것이 없습니다.");
         return;
     }
 
-    int tpick = gui_pick_one("Restore from server", names, n);
+    int tpick = gui_pick_one("서버에서 복원", names, n);
     if (tpick < 0) {
         free_names(names, n);
         return;
@@ -1551,12 +1551,12 @@ void restore_flow(int* done, int* failed)
     char turl[URLBUFN];
     if (!title_url(names[tpick], turl, URLBUFN)) {
         free_names(names, n);
-        gui_message("The server URL is too long.");
+        gui_message("서버 URL이 너무 깁니다.");
         return;
     }
 
-    gui_status("Reading the server...");
-    progress_note("listing the backups");
+    gui_status("서버 목록을 읽는 중...");
+    progress_note("백업 목록 읽는 중");
     char* zips[MAX_PICK];
     int zn = dav_list(turl, zips, MAX_PICK);
     if (zn > 0) {
@@ -1565,22 +1565,22 @@ void restore_flow(int* done, int* failed)
     if (zn <= 0) {
         free_names(names, n);
         if (zn < 0) {
-            gui_message("Could not list that title's backups on\nthe server.");
+            gui_message("서버에서 해당 타이틀의 백업 목록을\n읽을 수 없습니다.");
         }
         else {
-            gui_message("That title has no backups on the server.");
+            gui_message("서버에 해당 타이틀의 백업이 없습니다.");
         }
         return;
     }
 
-    int zpick = gui_pick_one("Pick a backup", zips, zn);
+    int zpick = gui_pick_one("백업 선택", zips, zn);
     if (zpick >= 0) {
         char confirm[320];
-        sprintf(confirm, "Download\n%s\ninto Checkpoint's backup folder for\n%s?\n\nNothing is written to the game's save\nuntil you restore it in Checkpoint.", zips[zpick], names[tpick]);
+        snprintf(confirm, 320, "다음 백업을 다운로드하시겠습니까?\n%s\n저장 위치: Checkpoint의 %s 백업 폴더\n\nCheckpoint에서 복원하기 전까지는\n게임 세이브에 아무것도 쓰지 않습니다.", zips[zpick], names[tpick]);
         if (gui_confirm(confirm)) {
             if (restore_backup(idxs[tpick], names[tpick], turl, zips[zpick])) {
                 *done = *done + 1;
-                gui_message("Downloaded. It is now in Checkpoint's\nbackup list for that title — pick it\nthere and press Restore to write it to\nthe game.");
+                gui_message("다운로드했습니다. 이제 Checkpoint의 해당\n타이틀 백업 목록에 있습니다. 거기서 골라\n복원을 누르면 게임에 적용됩니다.");
             }
             else {
                 *failed = *failed + 1;
@@ -1599,12 +1599,12 @@ void restore_flow(int* done, int* failed)
 int settings_menu(void)
 {
     char* opts[5];
-    opts[0] = "Test connection";
-    opts[1] = "Change server details";
-    opts[2] = "Set or change passphrase";
-    opts[3] = "Remove passphrase";
-    opts[4] = "Forget this server";
-    int c   = gui_pick_one("Settings", opts, 5);
+    opts[0] = "연결 테스트";
+    opts[1] = "서버 정보 변경";
+    opts[2] = "암호 설정 또는 변경";
+    opts[3] = "암호 제거";
+    opts[4] = "이 서버 정보 삭제";
+    int c   = gui_pick_one("설정", opts, 5);
     if (c < 0) {
         return 0;
     }
@@ -1643,7 +1643,7 @@ int settings_menu(void)
             return 0;
         }
         if (vault_write()) {
-            gui_message("Passphrase set. You will be asked for it\neach time this script runs.\n\nThere is no way to recover it: if you\nforget it, forget the server here and\nenter its details again.");
+            gui_message("암호를 설정했습니다. 이 스크립트를\n실행할 때마다 암호를 묻습니다.\n\n암호는 되찾을 방법이 없습니다. 잊어버리면\n여기서 서버 정보를 삭제한 뒤\n다시 입력하십시오.");
         }
         else {
             /* the vault on the card still wants the old passphrase */
@@ -1654,10 +1654,10 @@ int settings_menu(void)
 
     if (c == 3) {
         if (g_pass[0] == '\0') {
-            gui_message("This vault has no passphrase.");
+            gui_message("이 보관 파일에는 암호가 없습니다.");
             return 0;
         }
-        if (!gui_confirm("Remove the passphrase?\n\nThe vault stays encrypted and tied to\nthis console, but other homebrew on this\nconsole would be able to unseal it.")) {
+        if (!gui_confirm("암호를 제거하시겠습니까?\n\n보관 파일은 계속 암호화되어 이 본체에\n묶여 있지만, 이 본체의 다른 홈브류가\n풀어 볼 수 있게 됩니다.")) {
             return 0;
         }
         char saved[PASSN];
@@ -1667,17 +1667,17 @@ int settings_menu(void)
             strcpy(g_pass, saved);
         }
         else {
-            gui_message("Passphrase removed.");
+            gui_message("암호를 제거했습니다.");
         }
         return 0;
     }
 
-    if (!gui_confirm("Forget this server?\n\nThe saved URL and password are deleted\nfrom this console. Backups already on\nthe server are left alone.")) {
+    if (!gui_confirm("이 서버 정보를 삭제하시겠습니까?\n\n저장된 URL과 비밀번호를 이 본체에서\n삭제합니다. 서버에 이미 올라간\n백업은 그대로 둡니다.")) {
         return 0;
     }
     vault_forget();
-    script_log("saved server details deleted");
-    gui_message("Forgotten. Nothing was changed on the\nserver — if this console may have been\nlost, revoke the app password there too.");
+    script_log("저장된 서버 정보 삭제함");
+    gui_message("삭제했습니다. 서버에서는 아무것도 바꾸지\n않았습니다. 본체를 잃어버렸을 수 있다면\n서버에서 앱 비밀번호도 취소하십시오.");
     return 1;
 }
 
@@ -1699,34 +1699,34 @@ int main(int argc, char** argv)
 
     char* opts[5];
     int nopts        = 0;
-    opts[nopts]      = "Upload all titles";
+    opts[nopts]      = "모든 타이틀 업로드";
     nopts            = nopts + 1;
     int thisTitleRow = -1;
     if (haveSel) {
         thisTitleRow = nopts;
-        opts[nopts]  = "Upload this title";
+        opts[nopts]  = "선택한 타이틀 업로드";
         nopts        = nopts + 1;
     }
     int oneBackupRow = nopts;
-    opts[nopts]      = "Upload one backup...";
+    opts[nopts]      = "백업 하나 업로드...";
     nopts            = nopts + 1;
     int restoreRow   = nopts;
-    opts[nopts]      = "Restore from server...";
+    opts[nopts]      = "서버에서 복원...";
     nopts            = nopts + 1;
     int settingsRow  = nopts;
-    opts[nopts]      = "Settings...";
+    opts[nopts]      = "설정...";
     nopts            = nopts + 1;
 
     /* The mode picker comes before the server is touched, so reaching Settings
      * (in particular the connection test, and forgetting a server) costs no
      * round trip and works even when the server itself is misbehaving. */
-    int choice = gui_pick_one("WebDAV sync", opts, nopts);
+    int choice = gui_pick_one("WebDAV 동기화", opts, nopts);
     if (choice < 0) {
-        script_log("cancelled at the mode picker");
+        script_log("모드 선택에서 취소함");
         return 0;
     }
     char pick[64];
-    sprintf(pick, "mode: %s", opts[choice]);
+    sprintf(pick, "모드: %s", opts[choice]);
     script_log(pick);
 
     if (choice == settingsRow) {
@@ -1734,7 +1734,7 @@ int main(int argc, char** argv)
         return 0;
     }
 
-    gui_status("Preparing the server folder...");
+    gui_status("서버 폴더를 준비하는 중...");
     if (!ensure_sync_root()) {
         return 1;
     }
@@ -1753,14 +1753,14 @@ int main(int argc, char** argv)
         char* names[MAX_PICK];
         int n = collect_titles_with_backups(names, idxs, MAX_PICK);
         char line[96];
-        sprintf(line, "all titles: %d have backups to upload", n);
+        sprintf(line, "업로드할 백업이 있는 타이틀: %d개", n);
         script_log(line);
         if (n == 0) {
-            gui_message("No backups found on the SD card to\nupload.");
+            gui_message("SD 카드에 업로드할 백업이\n없습니다.");
         }
 
         int i;
-        progress_begin(0, "Titles", n);
+        progress_begin(0, "타이틀", n);
         for (i = 0; i < n; i++) {
             upload_title(idxs[i], &done, &skipped, &failed, 1);
             progress_set(0, i + 1);
@@ -1774,8 +1774,8 @@ int main(int argc, char** argv)
             upload_title(idx, &done, &skipped, &failed, 0);
         }
         else {
-            script_log("the selected title is not in the catalog");
-            gui_message("The selected title was not found.");
+            script_log("선택한 타이틀이 목록에 없음");
+            gui_message("선택한 타이틀을 찾을 수 없습니다.");
         }
     }
     else if (choice == oneBackupRow) {
@@ -1786,13 +1786,13 @@ int main(int argc, char** argv)
 
     char summary[160];
     if (choice == restoreRow) {
-        sprintf(summary, "Done. Restored %d, failed %d.", done, failed);
+        sprintf(summary, "완료했습니다. 복원 %d개, 실패 %d개.", done, failed);
     }
     else if (skipped > 0) {
-        sprintf(summary, "Done. Uploaded %d, skipped %d already\non the server, failed %d.", done, skipped, failed);
+        sprintf(summary, "완료했습니다. 업로드 %d개, 서버에 이미 있어\n건너뜀 %d개, 실패 %d개.", done, skipped, failed);
     }
     else {
-        sprintf(summary, "Done. Uploaded %d, failed %d.", done, failed);
+        sprintf(summary, "완료했습니다. 업로드 %d개, 실패 %d개.", done, failed);
     }
     script_log(summary);
     gui_message(summary);
