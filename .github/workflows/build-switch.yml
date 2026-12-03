@@ -1,0 +1,68 @@
+name: Build Switch NRO
+
+on:
+  push:
+    branches: [master, "ko-*"]
+    paths-ignore:
+      - "**.md"
+      - "3ds/**"
+      - "scripts/3ds/**"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    steps:
+      - name: Ensure git is available
+        run: |
+          if ! command -v git >/dev/null 2>&1; then
+            apt-get update && apt-get install -y --no-install-recommends git ca-certificates
+          fi
+
+      - name: Checkout (with submodules)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Switch dependencies
+        run: |
+          dkp-pacman -Syu --noconfirm --needed \
+            libnx switch-pkg-config deko3d uam \
+            switch-harfbuzz switch-freetype switch-libjpeg-turbo \
+            switch-curl switch-mbedtls switch-zlib
+
+      - name: Validate i18n.json (Korean entries)
+        run: |
+          if ! command -v python3 >/dev/null 2>&1; then
+            echo "python3 not available; skipping i18n check"
+            exit 0
+          fi
+          python3 - <<'EOF'
+          import json, re, sys
+          d = json.load(open("switch/romfs/i18n.json", encoding="utf-8"))
+          ph = lambda s: sorted(re.findall(r"\{\d+\}", s))
+          bad = []
+          for key, langs in d.items():
+              if "en" not in langs or "ko" not in langs:
+                  bad.append(f"{key}: missing en/ko")
+              elif ph(langs["en"]) != ph(langs["ko"]):
+                  bad.append(f"{key}: placeholder mismatch")
+          print(f"{len(d)} keys checked")
+          if bad:
+              print("\n".join(bad))
+              sys.exit(1)
+          EOF
+
+      - name: Build
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          make switch -j"$(nproc)"
+
+      - name: Upload Checkpoint.nro
+        uses: actions/upload-artifact@v4
+        with:
+          name: Checkpoint-ko-${{ github.sha }}
+          path: switch/out/Checkpoint.nro
+          if-no-files-found: error
