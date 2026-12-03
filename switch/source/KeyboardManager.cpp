@@ -26,8 +26,10 @@
 
 #include "KeyboardManager.hpp"
 #include "backupsize.hpp"
+#include "i18n.hpp"
 #include <cstdio>
 #include <cstdlib>
+#include <string>
 #include <vector>
 
 namespace {
@@ -42,7 +44,8 @@ namespace {
         char* end        = nullptr;
         const long value = strtol(tmpString, &end, 10);
         if (end == tmpString || *end != '\0' || value < g_numpadMin || value > g_numpadMax) {
-            snprintf(tmpString, tmpStringSize, "Enter a value between %d and %d.", g_numpadMin, g_numpadMax);
+            const std::string message = i18n::t("keyboard.numpad_range", {std::to_string(g_numpadMin), std::to_string(g_numpadMax)});
+            snprintf(tmpString, tmpStringSize, "%s", message.c_str());
             return SwkbdTextCheckResult_Bad;
         }
         return SwkbdTextCheckResult_OK;
@@ -111,8 +114,11 @@ int KeyboardManager::numpad(const std::string& hint, int min, int max)
         g_numpadMax = max;
         swkbdConfigSetTextCheckCallback(&kbd, numpadRangeCheck);
 
-        char out[16] = {0};
-        Result rc    = swkbdShow(&kbd, out, sizeof(out));
+        // swkbd hands this same buffer (minus one byte) to the text-check
+        // callback, which writes its error message into it, so it must hold
+        // that whole message, not just the few digits a numpad returns.
+        char out[256] = {0};
+        Result rc     = swkbdShow(&kbd, out, sizeof(out));
         swkbdClose(&kbd);
         if (R_SUCCEEDED(rc)) {
             result = (int)strtol(out, nullptr, 10);

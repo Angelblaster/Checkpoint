@@ -28,6 +28,7 @@
 #include "common.hpp"
 #include "configuration.hpp"
 #include "directory.hpp"
+#include "i18n.hpp"
 #include "io.hpp"
 #include "json.hpp"
 #include "logging.hpp"
@@ -300,7 +301,7 @@ namespace {
             int attempts = g_failedAuthAttempts.fetch_add(1) + 1;
             Logging::warning("Rejected upload with invalid token ({}/{} attempts).", attempts, MAX_AUTH_ATTEMPTS);
             if (attempts >= MAX_AUTH_ATTEMPTS) {
-                setReceiverNotice("Too many invalid PIN attempts; receiver stopped.");
+                setReceiverNotice(i18n::t("transfer.notice.pin_lockout"));
                 Logging::warning("Too many invalid PIN attempts; stopping receiver.");
                 Transfer::stopReceiver();
             }
@@ -368,7 +369,7 @@ namespace {
                 foundTitle    = true;
                 mappedByGuess = true;
                 // A sender with no title id at all is the normal case, not a mismatch.
-                setReceiverNotice(tid != 0 ? "Warning: title ID mismatch. Backup mapped by title name." : "Note: backup mapped by title name.");
+                setReceiverNotice(tid != 0 ? i18n::t("transfer.notice.title_id_mismatch") : i18n::t("transfer.notice.mapped_by_name"));
                 Logging::warning("Title ID {} not found, mapped by title name '{}'.", titleId, titleName);
             }
         }
@@ -387,7 +388,7 @@ namespace {
                 resolvedId    = t.id();
                 foundTitle    = true;
                 mappedByGuess = true;
-                setReceiverNotice("Note: sender did not identify the title.\nStored under " + t.name() + ".");
+                setReceiverNotice(i18n::t("transfer.notice.unidentified", {t.name()}));
                 Logging::warning("Sender identified no installed title (id '{}', name '{}'); stored under the selected title {:016X}.", titleId,
                     titleName, selectedId);
             }
@@ -403,7 +404,7 @@ namespace {
             if (!io::directoryExists(destRoot)) {
                 io::createDirectory(destRoot);
             }
-            setReceiverNotice("Warning: unknown title. Stored in:\n" + destRoot);
+            setReceiverNotice(i18n::t("transfer.notice.unknown_title", {destRoot}));
             Logging::warning("Received backup for unknown title {} (stored under {}).", titleId, destRoot);
         }
 

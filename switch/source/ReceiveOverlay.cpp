@@ -83,7 +83,7 @@ void ReceiveOverlay::draw(void) const
     if (Transfer::receiverRunning()) {
         drawCentered(18, y, COLOR_TEXT, "IP: " + Transfer::receiverIp());
         y += 34;
-        drawCentered(18, y, COLOR_TEXT, "Port: " + std::to_string(Transfer::receiverPort()));
+        drawCentered(18, y, COLOR_TEXT, i18n::t("transfer.port_line", {std::to_string(Transfer::receiverPort())}));
         y += 34;
         drawCentered(22, y, COLOR_ACCENT, "PIN: " + Transfer::receiverToken());
         y += 40;

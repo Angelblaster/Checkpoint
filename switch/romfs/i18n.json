@@ -2481,5 +2481,33 @@
     "zh": "退出 {0}",
     "ru": "выход {0}",
     "ko": "종료 코드 {0}"
+  },
+  "transfer.port_line": {
+    "en": "Port: {0}",
+    "ko": "포트: {0}"
+  },
+  "transfer.notice.pin_lockout": {
+    "en": "Too many invalid PIN attempts; receiver stopped.",
+    "ko": "PIN을 너무 많이 틀려 수신을 중지했습니다."
+  },
+  "transfer.notice.title_id_mismatch": {
+    "en": "Warning: title ID mismatch. Backup mapped by title name.",
+    "ko": "경고: 타이틀 ID가 달라 타이틀 이름으로 백업을 연결했습니다."
+  },
+  "transfer.notice.mapped_by_name": {
+    "en": "Note: backup mapped by title name.",
+    "ko": "참고: 타이틀 이름으로 백업을 연결했습니다."
+  },
+  "transfer.notice.unidentified": {
+    "en": "Note: sender did not identify the title.\nStored under {0}.",
+    "ko": "참고: 보낸 쪽에서 타이틀 정보를 보내지 않았습니다.\n{0} 항목에 저장했습니다."
+  },
+  "transfer.notice.unknown_title": {
+    "en": "Warning: unknown title. Stored in:\n{0}",
+    "ko": "경고: 알 수 없는 타이틀입니다. 저장 위치:\n{0}"
+  },
+  "keyboard.numpad_range": {
+    "en": "Enter a value between {0} and {1}.",
+    "ko": "{0}~{1} 사이의 값을 입력하십시오."
   }
 }
