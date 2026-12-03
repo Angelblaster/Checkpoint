@@ -237,7 +237,7 @@ int is_within(char* parent, char* child)
 void fmt_size(int bytes, char* out, int size)
 {
     if (bytes < 1024) {
-        snprintf(out, size, "%d bytes", bytes);
+        snprintf(out, size, "%d 바이트", bytes);
     }
     else if (bytes < 1024 * 1024) {
         snprintf(out, size, "%.2f KB", bytes / 1024.0);
@@ -841,10 +841,10 @@ int mount_sav(int side, int idx, int kind)
         /* the kinds of save a script cannot reach are a 3DS list; on the Switch
          * every catalog entry is an ordinary save directory */
         if (g_is_switch) {
-            sprintf(msg, "That archive could not be opened (%d).", h);
+            sprintf(msg, "아카이브를 열 수 없습니다 (%d).", h);
         }
         else {
-            sprintf(msg, "That archive could not be opened (%d).\nGBA VC, DSiWare and cartridge SPI\nsaves are not reachable from a script.", h);
+            sprintf(msg, "아카이브를 열 수 없습니다 (%d).\nGBA VC, DSiWare, 카트리지 SPI 세이브는\n스크립트로 열 수 없습니다.", h);
         }
         gui_message(msg);
         return 0;
@@ -859,7 +859,7 @@ int mount_sav(int side, int idx, int kind)
         str_copy(label, name, NAMEN);
     }
     else {
-        snprintf(label, NAMEN, "%s%s", name, kind == 1 ? " [extdata]" : " [save]");
+        snprintf(label, NAMEN, "%s%s", name, kind == 1 ? " [extdata]" : " [세이브]");
     }
     free(name);
 
@@ -916,13 +916,13 @@ int pick_title(char* prompt, int need)
 
     if (n == 0) {
         if (need == 1) {
-            gui_message("No title on this console has save data\na script can open.");
+            gui_message("이 본체에는 스크립트로 열 수 있는\n세이브 데이터가 있는 타이틀이 없습니다.");
         }
         else if (need == 2) {
-            gui_message("No title on this console has extdata.");
+            gui_message("이 본체에는 extdata가 있는 타이틀이 없습니다.");
         }
         else {
-            gui_message("This console lists no titles.");
+            gui_message("이 본체에 표시할 타이틀이 없습니다.");
         }
         return -1;
     }
@@ -946,9 +946,9 @@ int mount_backups(int side, int idx)
 
     if (hasSave && hasExt) {
         char* which[2];
-        which[0] = "Save backups";
-        which[1] = "Extdata backups";
-        kind     = gui_pick_one("Which backups?", which, 2);
+        which[0] = "세이브 백업";
+        which[1] = "extdata 백업";
+        kind     = gui_pick_one("백업 종류 선택", which, 2);
         if (kind < 0) {
             return 0;
         }
@@ -962,7 +962,7 @@ int mount_backups(int side, int idx)
     char* base = title_backup_path(idx, kind);
     if (base[0] == '\0') {
         free(base);
-        gui_message("This console keeps no backups of that kind.");
+        gui_message("이 본체에는 해당 종류의 백업이 없습니다.");
         return 0;
     }
 
@@ -970,7 +970,7 @@ int mount_backups(int side, int idx)
     char label[NAMEN];
     char* name = title_name(idx);
     str_copy(root, base, PATHN);
-    snprintf(label, NAMEN, "%s [backups]", name);
+    snprintf(label, NAMEN, "%s [백업]", name);
     free(name);
     free(base);
 
@@ -993,32 +993,32 @@ int pick_mount(int side)
     int n = 0;
 
     if (g_launch >= 0) {
-        opts[n]  = g_launch_kind == 1 ? "Extdata of the selected title" : "Save data of the selected title";
+        opts[n]  = g_launch_kind == 1 ? "선택한 타이틀의 extdata" : "선택한 타이틀의 세이브 데이터";
         codes[n] = 0;
         n        = n + 1;
     }
-    opts[n]  = "SD card root";
+    opts[n]  = "SD 카드 최상위 폴더";
     codes[n] = 1;
     n        = n + 1;
-    opts[n]  = "Checkpoint folder";
+    opts[n]  = "Checkpoint 폴더";
     codes[n] = 2;
     n        = n + 1;
-    opts[n]  = "Backups of a title";
+    opts[n]  = "타이틀의 백업";
     codes[n] = 3;
     n        = n + 1;
-    opts[n]  = "Save data of a title";
+    opts[n]  = "타이틀의 세이브 데이터";
     codes[n] = 4;
     n        = n + 1;
     if (!g_is_switch) {
-        opts[n]  = "Extdata of a title";
+        opts[n]  = "타이틀의 extdata";
         codes[n] = 5;
         n        = n + 1;
     }
-    opts[n]  = "Type a path...";
+    opts[n]  = "경로 직접 입력...";
     codes[n] = 6;
     n        = n + 1;
 
-    int pick     = gui_pick_one(side == SIDE_SRC ? "Browse what?" : "Destination: browse what?", opts, n);
+    int pick     = gui_pick_one(side == SIDE_SRC ? "탐색할 위치 선택" : "대상: 탐색할 위치 선택", opts, n);
     g_pickcancel = pick < 0;
     if (pick < 0) {
         return 0;
@@ -1031,7 +1031,7 @@ int pick_mount(int side)
     }
 
     if (code == 1) {
-        mount_sd(side, g_sdroot, "SD card");
+        mount_sd(side, g_sdroot, "SD 카드");
         return 1;
     }
 
@@ -1045,17 +1045,17 @@ int pick_mount(int side)
     }
 
     if (code == 3) {
-        int idx = pick_title("Backups of which title?", 0);
+        int idx = pick_title("백업을 볼 타이틀 선택", 0);
         return idx >= 0 ? mount_backups(side, idx) : 0;
     }
 
     if (code == 4) {
-        int idx = pick_title("Save data of which title?", 1);
+        int idx = pick_title("세이브 데이터를 열 타이틀 선택", 1);
         return idx >= 0 ? mount_sav(side, idx, 0) : 0;
     }
 
     if (code == 5) {
-        int idx = pick_title("Extdata of which title?", 2);
+        int idx = pick_title("extdata를 열 타이틀 선택", 2);
         return idx >= 0 ? mount_sav(side, idx, 1) : 0;
     }
 
@@ -1063,20 +1063,20 @@ int pick_mount(int side)
      * cap here whatever the buffer says. */
     char typed[PATHN];
     char hint[MSGN];
-    snprintf(hint, MSGN, "Path to open (e.g. %s)", g_sdroot);
+    snprintf(hint, MSGN, "열 경로 (예: %s)", g_sdroot);
     gui_keyboard(typed, hint, PATHN);
     if (typed[0] == '\0') {
         return 0;
     }
     if (!sd_is_dir(typed)) {
-        gui_message("That is not a folder on the SD card.");
+        gui_message("SD 카드에 있는 폴더가 아닙니다.");
         return 0;
     }
 
     char label[NAMEN];
     basename_of(typed, label, NAMEN);
     if (label[0] == '\0') {
-        str_copy(label, "SD card", NAMEN);
+        str_copy(label, "SD 카드", NAMEN);
     }
     mount_sd(side, typed, label);
     return 1;
@@ -1092,7 +1092,7 @@ void log_dest(void)
     if (!g_dset) {
         return;
     }
-    snprintf(msg, MSGN, "destination: %s %s", g_dlabel, g_dpath);
+    snprintf(msg, MSGN, "대상: %s %s", g_dlabel, g_dpath);
     script_log(msg);
 }
 
@@ -1101,7 +1101,7 @@ int ensure_dest(void)
     if (g_dset) {
         return 1;
     }
-    if (!gui_confirm("No destination folder is set yet.\nPick one now?")) {
+    if (!gui_confirm("아직 대상 폴더를 지정하지 않았습니다.\n지금 고르시겠습니까?")) {
         return 0;
     }
     if (!pick_mount(SIDE_DST)) {
@@ -1179,27 +1179,27 @@ int transfer_allowed(char* path, int isdir)
     if (name[0] == '\0' || strcmp(path, g_sroot) == 0) {
         /* a mount point ("/" on an archive, "/" or "sdmc:/" on the card) has no
          * name of its own to give the copy */
-        gui_message("This folder is a mount point and has no\nname to copy under. Open it and use\n\"Select several items...\" instead.");
+        gui_message("이 폴더는 마운트 지점이라 복사할 때 쓸\n이름이 없습니다. 폴더를 연 다음\n\"여러 항목 선택...\"을 사용하십시오.");
         return 0;
     }
     if (same_fs() && strcmp(path, dest) == 0) {
-        gui_message("The source and the destination folder\nare the same place.");
+        gui_message("원본과 대상 폴더가\n같은 위치입니다.");
         return 0;
     }
     if (same_fs() && isdir && is_within(path, g_dpath)) {
-        gui_message("A folder cannot be copied into itself.");
+        gui_message("폴더를 자기 자신 안으로 복사할 수 없습니다.");
         return 0;
     }
     if (g_ddom == DOM_SAV && !isdir && g_sdom == DOM_SD) {
         int size = dom_file_size(DOM_SD, -1, path);
         if (size > COPY_MAX) {
-            gui_message("That file is too big to pass through\nthe script's memory (16 MB limit for\nsave archives).");
+            gui_message("파일이 너무 커서 스크립트 메모리로\n옮길 수 없습니다 (세이브 아카이브는\n16 MB까지).");
             return 0;
         }
     }
 
     if (dom_exists(g_ddom, g_dh, dest)) {
-        sprintf(msg, "%s is already in the destination.\n\nOverwrite it? Folders are merged,\nfiles are replaced.", name);
+        sprintf(msg, "%s 항목이 이미 대상 폴더에 있습니다.\n\n덮어쓰시겠습니까? 폴더는 합쳐지고\n파일은 교체됩니다.", name);
         if (!gui_confirm(msg)) {
             return 0;
         }
@@ -1211,16 +1211,16 @@ void report(int res, char* what)
 {
     char msg[MSGN];
     if (res == 0) {
-        sprintf(msg, "%s: done.", what);
+        sprintf(msg, "%s: 완료했습니다.", what);
     }
     else if (res == -5) {
-        sprintf(msg, "%s: a file was too big to pass\nthrough the script's memory.", what);
+        sprintf(msg, "%s: 파일이 너무 커서 스크립트\n메모리로 옮길 수 없었습니다.", what);
     }
     else if (res == -7) {
-        sprintf(msg, "%s: the tree is deeper than %d folders.", what, MAXDEPTH);
+        sprintf(msg, "%s: 폴더 깊이가 %d단계를 넘습니다.", what, MAXDEPTH);
     }
     else {
-        sprintf(msg, "%s: failed (%d).", what, res);
+        sprintf(msg, "%s: 실패했습니다 (%d).", what, res);
     }
     script_log(msg);
     gui_message(msg);
@@ -1237,7 +1237,7 @@ void op_transfer(char* path, int isdir, int move)
         return;
     }
 
-    gui_status("Measuring...");
+    gui_status("크기를 계산하는 중...");
     g_walk_files = 0;
     g_walk_dirs  = 0;
     g_walk_bytes = 0;
@@ -1245,28 +1245,28 @@ void op_transfer(char* path, int isdir, int move)
     fmt_size(g_walk_bytes, sizeText, SIZEN);
 
     if (g_sdom == DOM_SD) {
-        sprintf(msg, "%s\n%s\n\nfrom %s\nto %s\n\n%d file(s), %s. Go ahead?", move ? "Move" : "Copy", name, g_slabel, g_dlabel, g_walk_files,
+        sprintf(msg, "%s\n%s\n\n원본: %s\n대상: %s\n\n파일 %d개, %s. 진행하시겠습니까?", move ? "옮기기" : "복사", name, g_slabel, g_dlabel, g_walk_files,
             sizeText);
     }
     else {
-        sprintf(msg, "%s\n%s\n\nfrom %s\nto %s\n\n%d file(s). Go ahead?", move ? "Move" : "Copy", name, g_slabel, g_dlabel, g_walk_files);
+        sprintf(msg, "%s\n%s\n\n원본: %s\n대상: %s\n\n파일 %d개. 진행하시겠습니까?", move ? "옮기기" : "복사", name, g_slabel, g_dlabel, g_walk_files);
     }
     if (!gui_confirm(msg)) {
         return;
     }
 
-    sprintf(msg, "%s %s -> %s", move ? "moving" : "copying", path, g_dpath);
+    snprintf(msg, MSGN, "%s %s -> %s", move ? "옮기는 중:" : "복사하는 중:", path, g_dpath);
     script_log(msg);
 
     g_layer   = 0;
     g_done    = 0;
     g_skipped = 0;
-    progress_begin(0, move ? "Moving" : "Copying", g_walk_files);
+    progress_begin(0, move ? "옮기는 중" : "복사 중", g_walk_files);
     int res = do_transfer(path, isdir, move);
     progress_clear();
     gui_status("");
 
-    report(res, move ? "Move" : "Copy");
+    report(res, move ? "옮기기" : "복사");
 }
 
 void op_delete(char* path, int isdir)
@@ -1276,11 +1276,11 @@ void op_delete(char* path, int isdir)
     basename_of(path, name, NAMEN);
 
     if (strcmp(path, g_sroot) == 0) {
-        gui_message("The mount point itself cannot be deleted\nfrom here.");
+        gui_message("마운트 지점 자체는 여기서\n삭제할 수 없습니다.");
         return;
     }
 
-    gui_status("Measuring...");
+    gui_status("크기를 계산하는 중...");
     g_walk_files = 0;
     g_walk_dirs  = 0;
     g_walk_bytes = 0;
@@ -1288,10 +1288,10 @@ void op_delete(char* path, int isdir)
     gui_status("");
 
     if (isdir) {
-        sprintf(msg, "Delete the folder\n%s\nand everything in it?\n\n%d file(s), %d subfolder(s).", name, g_walk_files, g_walk_dirs);
+        sprintf(msg, "폴더를 삭제하시겠습니까?\n%s\n안에 있는 모든 항목도 함께 삭제됩니다.\n\n파일 %d개, 하위 폴더 %d개.", name, g_walk_files, g_walk_dirs);
     }
     else {
-        sprintf(msg, "Delete the file\n%s?", name);
+        sprintf(msg, "파일을 삭제하시겠습니까?\n%s", name);
     }
     if (!gui_confirm(msg)) {
         return;
@@ -1299,29 +1299,29 @@ void op_delete(char* path, int isdir)
 
     /* the archive is the one place where a wrong answer costs a save */
     if (g_sdom == DOM_SAV) {
-        sprintf(msg, "This is inside %s.\nDeleting it changes the game's save\ndata for real. Are you sure?", g_slabel);
+        sprintf(msg, "%s 안에 있는 항목입니다.\n삭제하면 게임의 세이브 데이터가\n실제로 바뀝니다. 계속하시겠습니까?", g_slabel);
         if (!gui_confirm(msg)) {
             return;
         }
     }
 
-    sprintf(msg, "deleting %s", path);
+    snprintf(msg, MSGN, "삭제하는 중: %s", path);
     script_log(msg);
 
     g_layer   = 0;
     g_done    = 0;
     g_skipped = 0;
-    progress_begin(0, "Deleting", g_walk_files + g_walk_dirs + 1);
+    progress_begin(0, "삭제 중", g_walk_files + g_walk_dirs + 1);
     int res = do_delete(path, isdir);
     progress_clear();
 
     if (res == 0) {
-        sprintf(msg, "Deleted %d item(s).", g_done);
+        sprintf(msg, "항목 %d개를 삭제했습니다.", g_done);
         script_log(msg);
         gui_message(msg);
     }
     else {
-        sprintf(msg, "Delete failed (%d). %d item(s) went,\n%d could not.", res, g_done, g_skipped);
+        sprintf(msg, "삭제에 실패했습니다 (%d). %d개는 삭제했고\n%d개는 삭제하지 못했습니다.", res, g_done, g_skipped);
         script_log(msg);
         gui_message(msg);
     }
@@ -1337,17 +1337,17 @@ void op_rename(char* path)
     basename_of(path, old, NAMEN);
 
     if (strcmp(path, g_sroot) == 0) {
-        gui_message("The mount point itself cannot be renamed.");
+        gui_message("마운트 지점 자체는 이름을 바꿀 수 없습니다.");
         return;
     }
 
-    sprintf(msg, "New name for %s", old);
+    sprintf(msg, "%s의 새 이름", old);
     gui_keyboard(input, msg, NAMEN);
     if (input[0] == '\0') {
         return;
     }
     if (strchr(input, '/') != NULL) {
-        gui_message("A name cannot contain '/'.");
+        gui_message("이름에 '/'를 넣을 수 없습니다.");
         return;
     }
     if (strcmp(input, old) == 0) {
@@ -1357,7 +1357,7 @@ void op_rename(char* path)
     path_parent(path, parent, PATHN);
     path_join(parent, input, dest, PATHN);
     if (dom_exists(g_sdom, g_sh, dest)) {
-        gui_message("Something with that name is already\nin this folder.");
+        gui_message("이 폴더에 같은 이름의 항목이\n이미 있습니다.");
         return;
     }
 
@@ -1366,11 +1366,11 @@ void op_rename(char* path)
         res = dom_commit(g_sdom, g_sh);
     }
     if (res == 0) {
-        sprintf(msg, "renamed %s to %s", old, input);
+        sprintf(msg, "이름 바꿈: %s -> %s", old, input);
         script_log(msg);
     }
     else {
-        report(res, "Rename");
+        report(res, "이름 바꾸기");
     }
 }
 
@@ -1380,18 +1380,18 @@ void op_newfolder(void)
     char dest[PATHN];
     char msg[MSGN];
 
-    gui_keyboard(input, "Name for the new folder", NAMEN);
+    gui_keyboard(input, "새 폴더 이름", NAMEN);
     if (input[0] == '\0') {
         return;
     }
     if (strchr(input, '/') != NULL) {
-        gui_message("A name cannot contain '/'.");
+        gui_message("이름에 '/'를 넣을 수 없습니다.");
         return;
     }
 
     path_join(g_spath, input, dest, PATHN);
     if (dom_exists(g_sdom, g_sh, dest)) {
-        gui_message("Something with that name is already\nin this folder.");
+        gui_message("이 폴더에 같은 이름의 항목이\n이미 있습니다.");
         return;
     }
 
@@ -1400,10 +1400,10 @@ void op_newfolder(void)
         res = dom_commit(g_sdom, g_sh);
     }
     if (res != 0) {
-        report(res, "New folder");
+        report(res, "새 폴더");
         return;
     }
-    sprintf(msg, "created %s", dest);
+    snprintf(msg, MSGN, "만듦: %s", dest);
     script_log(msg);
 }
 
@@ -1415,16 +1415,16 @@ void op_properties(char* path, int isdir)
     if (!isdir) {
         int size = dom_file_size(g_sdom, g_sh, path);
         if (size < 0) {
-            gui_message("That file could not be read.");
+            gui_message("파일을 읽을 수 없습니다.");
             return;
         }
         fmt_size(size, sizeText, SIZEN);
-        sprintf(msg, "%s\n\nFile on %s\nSize: %s\n\n(No timestamps: the script API has\nno stat.)", path, g_slabel, sizeText);
+        snprintf(msg, MSGN, "%s\n\n위치: %s의 파일\n크기: %s\n\n(스크립트 API에 stat이 없어서\n날짜 정보는 표시하지 않습니다.)", path, g_slabel, sizeText);
         gui_message(msg);
         return;
     }
 
-    gui_status("Measuring...");
+    gui_status("크기를 계산하는 중...");
     g_walk_files = 0;
     g_walk_dirs  = 0;
     g_walk_bytes = 0;
@@ -1433,14 +1433,14 @@ void op_properties(char* path, int isdir)
 
     if (g_sdom == DOM_SD) {
         fmt_size(g_walk_bytes, sizeText, SIZEN);
-        sprintf(msg, "%s\n\nFolder on %s\nSubfolders: %d\nFiles: %d\nTotal size: %s", path, g_slabel, g_walk_dirs, g_walk_files, sizeText);
+        snprintf(msg, MSGN, "%s\n\n위치: %s의 폴더\n하위 폴더: %d개\n파일: %d개\n전체 크기: %s", path, g_slabel, g_walk_dirs, g_walk_files, sizeText);
     }
     else {
-        sprintf(msg, "%s\n\nFolder in %s\nSubfolders: %d\nFiles: %d\n\n(No total: sizing a file in an archive\nmeans reading it.)", path,
+        snprintf(msg, MSGN, "%s\n\n위치: %s 안의 폴더\n하위 폴더: %d개\n파일: %d개\n\n(아카이브 안 파일은 읽어야 크기를 알 수 있어\n전체 크기는 생략합니다.)", path,
             g_slabel, g_walk_dirs, g_walk_files);
     }
     if (res != 0) {
-        gui_message("Part of that folder could not be read;\nthe counts below are incomplete.");
+        gui_message("폴더의 일부를 읽을 수 없어서\n다음 개수는 정확하지 않습니다.");
     }
     gui_message(msg);
 }
@@ -1456,7 +1456,7 @@ void op_zip(char* path)
         return;
     }
     if (g_sdom != DOM_SD || g_ddom != DOM_SD) {
-        gui_message("Zipping works on the SD card only:\nthe native zip goes through stdio,\nwhich does not see save archives.");
+        gui_message("압축은 SD 카드에서만 할 수 있습니다.\n내장 압축 기능은 stdio를 거치는데\nstdio로는 세이브 아카이브를 볼 수 없습니다.");
         return;
     }
 
@@ -1465,28 +1465,28 @@ void op_zip(char* path)
     path_join(g_dpath, zipName, dest, PATHN);
 
     if (sd_exists(dest)) {
-        sprintf(msg, "%s is already in the destination.\nReplace it?", zipName);
+        sprintf(msg, "%s 파일이 이미 대상 폴더에 있습니다.\n교체하시겠습니까?", zipName);
         if (!gui_confirm(msg)) {
             return;
         }
     }
 
-    sprintf(msg, "Zip %s\ninto %s?", name, g_dlabel);
+    sprintf(msg, "%s 폴더를\n%s에 압축하시겠습니까?", name, g_dlabel);
     if (!gui_confirm(msg)) {
         return;
     }
 
-    gui_status("Zipping...");
-    progress_note("packing");
+    gui_status("압축하는 중...");
+    progress_note("압축 중");
     int res = zip_dir(path, dest);
     progress_clear();
     gui_status("");
 
     if (res == -2) {
-        gui_message("Zip cancelled.");
+        gui_message("압축을 취소했습니다.");
         return;
     }
-    report(res, "Zip");
+    report(res, "압축");
 }
 
 void op_unzip(char* path)
@@ -1497,26 +1497,26 @@ void op_unzip(char* path)
         return;
     }
     if (g_sdom != DOM_SD || g_ddom != DOM_SD) {
-        gui_message("Unzipping works on the SD card only:\nthe native zip goes through stdio,\nwhich does not see save archives.");
+        gui_message("압축 해제는 SD 카드에서만 할 수 있습니다.\n내장 압축 기능은 stdio를 거치는데\nstdio로는 세이브 아카이브를 볼 수 없습니다.");
         return;
     }
 
-    sprintf(msg, "Unpack this zip into\n%s\n%s?", g_dlabel, g_dpath);
+    snprintf(msg, MSGN, "이 zip 파일을 다음 위치에 압축 해제하시겠습니까?\n%s\n%s", g_dlabel, g_dpath);
     if (!gui_confirm(msg)) {
         return;
     }
 
-    gui_status("Unzipping...");
-    progress_note("unpacking");
+    gui_status("압축 해제하는 중...");
+    progress_note("압축 해제 중");
     int res = unzip(path, g_dpath);
     progress_clear();
     gui_status("");
 
     if (res == -2) {
-        gui_message("Unzip cancelled.");
+        gui_message("압축 해제를 취소했습니다.");
         return;
     }
-    report(res, "Unzip");
+    report(res, "압축 해제");
 }
 
 /* Copy, move or delete several items with one confirmation instead of one per
@@ -1528,7 +1528,7 @@ void op_multi(void)
     int i;
 
     if (g_ecount == 0) {
-        gui_message("This folder is empty.");
+        gui_message("이 폴더는 비어 있습니다.");
         return;
     }
 
@@ -1537,7 +1537,7 @@ void op_multi(void)
         g_esel[i] = 0;
         i         = i + 1;
     }
-    if (!gui_pick_many("Select items", g_ename, g_ecount, g_esel)) {
+    if (!gui_pick_many("항목 선택", g_ename, g_ecount, g_esel)) {
         return;
     }
 
@@ -1553,11 +1553,11 @@ void op_multi(void)
         return;
     }
 
-    ops[0] = "Copy to destination";
-    ops[1] = "Move to destination";
-    ops[2] = "Delete";
-    ops[3] = "Cancel";
-    sprintf(msg, "%d item(s): do what?", picked);
+    ops[0] = "대상 폴더로 복사";
+    ops[1] = "대상 폴더로 옮기기";
+    ops[2] = "삭제";
+    ops[3] = "취소";
+    sprintf(msg, "항목 %d개: 어떤 작업을 할까요?", picked);
     int op = gui_pick_one(msg, ops, 4);
     if (op < 0 || op == 3) {
         return;
@@ -1568,25 +1568,25 @@ void op_multi(void)
     }
 
     if (op == 2) {
-        sprintf(msg, "Delete %d item(s) from\n%s?\n\nFolders go with everything in them.", picked, g_slabel);
+        sprintf(msg, "항목 %d개를 삭제하시겠습니까?\n위치: %s\n\n폴더는 안의 모든 항목과 함께 삭제됩니다.", picked, g_slabel);
         if (!gui_confirm(msg)) {
             return;
         }
         if (g_sdom == DOM_SAV) {
-            sprintf(msg, "This is inside %s.\nDeleting changes the game's save data\nfor real. Are you sure?", g_slabel);
+            sprintf(msg, "%s 안에 있는 항목입니다.\n삭제하면 게임의 세이브 데이터가\n실제로 바뀝니다. 계속하시겠습니까?", g_slabel);
             if (!gui_confirm(msg)) {
                 return;
             }
         }
     }
     else {
-        sprintf(msg, "%s %d item(s)\nfrom %s\nto %s?", op == 0 ? "Copy" : "Move", picked, g_slabel, g_dlabel);
+        sprintf(msg, "%s: 항목 %d개\n원본: %s\n대상: %s\n진행하시겠습니까?", op == 0 ? "복사" : "옮기기", picked, g_slabel, g_dlabel);
         if (!gui_confirm(msg)) {
             return;
         }
     }
 
-    sprintf(msg, "batch: %d item(s), operation %d", picked, op);
+    sprintf(msg, "일괄 작업: 항목 %d개, 작업 %d", picked, op);
     script_log(msg);
 
     int ok     = 0;
@@ -1594,7 +1594,7 @@ void op_multi(void)
     int done   = 0;
 
     g_layer = 1;
-    progress_begin(0, "Items", picked);
+    progress_begin(0, "항목", picked);
 
     i = 0;
     while (i < g_ecount) {
@@ -1611,7 +1611,7 @@ void op_multi(void)
 
             g_done    = 0;
             g_skipped = 0;
-            progress_begin(1, op == 2 ? "Deleting" : "Copying", op == 2 ? g_walk_files + g_walk_dirs + 1 : g_walk_files);
+            progress_begin(1, op == 2 ? "삭제 중" : "복사 중", op == 2 ? g_walk_files + g_walk_dirs + 1 : g_walk_files);
 
             int res = 0;
             if (op == 2) {
@@ -1640,7 +1640,7 @@ void op_multi(void)
     progress_clear();
     g_layer = 0;
 
-    sprintf(msg, "%d item(s) done, %d failed.", ok, failed);
+    sprintf(msg, "%d개 완료, %d개 실패.", ok, failed);
     script_log(msg);
     gui_message(msg);
 }
@@ -1657,7 +1657,7 @@ void set_dest_here(void)
          * independently, and one of them may be remounted at any time */
         int h = sav_open(g_stitle, g_skind);
         if (h < 0) {
-            sprintf(msg, "That archive could not be opened a\nsecond time (%d).", h);
+            sprintf(msg, "아카이브를 한 번 더\n열 수 없습니다 (%d).", h);
             gui_message(msg);
             return;
         }
@@ -1702,36 +1702,36 @@ int item_menu(int index)
     str_copy(path, g_epath[index], PATHN);
 
     if (isdir) {
-        opts[n]  = "Open";
+        opts[n]  = "열기";
         codes[n] = OP_OPEN;
         n        = n + 1;
     }
-    opts[n]  = "Copy to destination";
+    opts[n]  = "대상 폴더로 복사";
     codes[n] = OP_COPY;
     n        = n + 1;
-    opts[n]  = "Move to destination";
+    opts[n]  = "대상 폴더로 옮기기";
     codes[n] = OP_MOVE;
     n        = n + 1;
-    opts[n]  = "Rename";
+    opts[n]  = "이름 바꾸기";
     codes[n] = OP_RENAME;
     n        = n + 1;
-    opts[n]  = "Delete";
+    opts[n]  = "삭제";
     codes[n] = OP_DELETE;
     n        = n + 1;
-    opts[n]  = "Properties";
+    opts[n]  = "속성";
     codes[n] = OP_PROPS;
     n        = n + 1;
     if (isdir && g_sdom == DOM_SD) {
-        opts[n]  = "Zip to destination";
+        opts[n]  = "대상 폴더에 압축";
         codes[n] = OP_ZIP;
         n        = n + 1;
     }
     if (!isdir && g_sdom == DOM_SD && ends_with_ci(path, ".zip")) {
-        opts[n]  = "Unpack into destination";
+        opts[n]  = "대상 폴더에 압축 해제";
         codes[n] = OP_UNZIP;
         n        = n + 1;
     }
-    opts[n]  = "Back";
+    opts[n]  = "뒤로";
     codes[n] = OP_BACK;
     n        = n + 1;
 
@@ -1773,10 +1773,10 @@ int item_menu(int index)
 int pick_item_menu(void)
 {
     if (g_ecount == 0) {
-        gui_message("This folder is empty.");
+        gui_message("이 폴더는 비어 있습니다.");
         return 0;
     }
-    int pick = gui_pick_one("Act on which item?", g_ename, g_ecount);
+    int pick = gui_pick_one("작업할 항목 선택", g_ename, g_ecount);
     if (pick < 0) {
         return 0;
     }
@@ -1791,33 +1791,33 @@ int folder_menu(void)
     char msg[MSGN];
     int n = 0;
 
-    opts[n]  = "Act on one item...";
+    opts[n]  = "항목 하나 골라서 작업...";
     codes[n] = OP_ITEM;
     n        = n + 1;
-    opts[n]  = "Select several items...";
+    opts[n]  = "여러 항목 선택...";
     codes[n] = OP_MULTI;
     n        = n + 1;
-    opts[n]  = "New folder here";
+    opts[n]  = "여기에 새 폴더 만들기";
     codes[n] = OP_MKDIR;
     n        = n + 1;
-    opts[n]  = "Set this folder as destination";
+    opts[n]  = "이 폴더를 대상 폴더로 지정";
     codes[n] = OP_SETDST;
     n        = n + 1;
     if (g_dset) {
-        opts[n]  = "Go to the destination";
+        opts[n]  = "대상 폴더 열기";
         codes[n] = OP_GODST;
         n        = n + 1;
     }
-    opts[n]  = "Copy this folder to destination";
+    opts[n]  = "이 폴더를 대상 폴더로 복사";
     codes[n] = OP_COPY;
     n        = n + 1;
-    opts[n]  = "Properties of this folder";
+    opts[n]  = "이 폴더의 속성";
     codes[n] = OP_PROPS;
     n        = n + 1;
-    opts[n]  = "Browse somewhere else...";
+    opts[n]  = "다른 위치 탐색...";
     codes[n] = OP_MOUNT;
     n        = n + 1;
-    opts[n]  = "Back";
+    opts[n]  = "뒤로";
     codes[n] = OP_BACK;
     n        = n + 1;
 
@@ -1868,7 +1868,7 @@ void browse(void)
 
     while (1) {
         if (g_dset) {
-            snprintf(status, MSGN, "%s | to: %s", g_slabel, g_dlabel);
+            snprintf(status, MSGN, "%s | 대상: %s", g_slabel, g_dlabel);
         }
         else {
             snprintf(status, MSGN, "%s", g_slabel);
@@ -1876,7 +1876,7 @@ void browse(void)
         gui_status(status);
 
         if (!load_entries(g_sdom, g_sh, g_spath)) {
-            gui_message("That folder could not be listed.");
+            gui_message("폴더 목록을 읽을 수 없습니다.");
             if (strcmp(g_spath, g_sroot) == 0) {
                 return;
             }
@@ -1888,10 +1888,10 @@ void browse(void)
             int n      = 0;
             int upRow  = -1;
 
-            g_rows[n] = "[ Folder menu ]";
+            g_rows[n] = "[ 폴더 메뉴 ]";
             n         = n + 1;
             if (!atRoot) {
-                g_rows[n] = ".. (up one folder)";
+                g_rows[n] = ".. (상위 폴더)";
                 upRow     = n;
                 n         = n + 1;
             }
@@ -1905,7 +1905,7 @@ void browse(void)
             }
 
             if (g_etrunc) {
-                snprintf(prompt, MSGN, "%s\n(only the first %d entries)", g_spath, MAXENT);
+                snprintf(prompt, MSGN, "%s\n(처음 %d개 항목만 표시)", g_spath, MAXENT);
             }
             else {
                 snprintf(prompt, MSGN, "%s", g_spath);
@@ -1988,7 +1988,7 @@ int main(int argc, char** argv)
         }
     }
 
-    script_log("browser: started");
+    script_log("browser: 시작됨");
 
     /* One mount at a time: leaving a mount comes back to the picker, a mount
      * that would not open comes back to it too, and backing out of the picker
