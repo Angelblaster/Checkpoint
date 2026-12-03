@@ -167,15 +167,18 @@ private:
     static constexpr size_t DEFAULT_WIDTH = 56;
 
     mutable std::mutex mMutex;
-    // Every row, wrapped. Columns are counted in bytes, so a non-ASCII line
-    // wraps early — the pane's monospace font is ASCII anyway, and script
-    // output is overwhelmingly ASCII.
+    // Every row, wrapped. Columns are counted per glyph, not per byte: ASCII
+    // and two-byte UTF-8 take one column, three- and four-byte sequences (CJK,
+    // Hangul, ...) take two, since they render from the near full-width system
+    // font rather than a mono cell. A wrap never splits a UTF-8 sequence.
     std::deque<std::string> mLines;
     // Whether the last row is still open: output that has not been
     // newline-terminated yet keeps landing in it, so an unterminated printf is
     // visible as it is written rather than only once the line ends.
     bool mOpen    = false;
     size_t mWidth = DEFAULT_WIDTH;
+    // Columns already used by the open row (see mLines).
+    size_t mCol = 0;
     unsigned mGen = 0;
     Layer mLayers[MAX_LAYERS];
     Layer mIo;

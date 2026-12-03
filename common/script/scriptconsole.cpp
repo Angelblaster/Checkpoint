@@ -53,6 +53,7 @@ void ScriptConsole::reset(void)
     std::lock_guard<std::mutex> lock(mMutex);
     mLines.clear();
     mOpen = false;
+    mCol  = 0;
     mGen++;
     for (auto& layer : mLayers) {
         layer = Layer{};
@@ -83,15 +84,23 @@ void ScriptConsole::idleIo(void)
 
 void ScriptConsole::appendChar(char c)
 {
-    if (!mOpen || mLines.empty() || mLines.back().size() >= mWidth) {
+    // A UTF-8 continuation byte always joins the row its lead byte opened, so
+    // a wrap never cuts a multi-byte glyph in half; only a lead byte (or ASCII)
+    // may start a new row.
+    const unsigned char u   = (unsigned char)c;
+    const bool continuation = (u & 0xC0) == 0x80;
+    const size_t cols       = continuation ? 0 : (u >= 0xE0 ? 2 : 1);
+    if (!mOpen || mLines.empty() || (cols > 0 && mCol + cols > mWidth)) {
         mLines.push_back(std::string());
         mLines.back().reserve(mWidth);
         mOpen = true;
+        mCol  = 0;
         while (mLines.size() > MAX_LINES) {
             mLines.pop_front();
         }
     }
     mLines.back().push_back(c);
+    mCol += cols;
 }
 
 void ScriptConsole::write(const char* data, size_t len)
@@ -113,7 +122,7 @@ void ScriptConsole::write(const char* data, size_t len)
             mOpen = false;
         }
         else if (c == '\t') {
-            const size_t col = (mOpen && !mLines.empty()) ? mLines.back().size() : 0;
+            const size_t col = (mOpen && !mLines.empty()) ? mCol : 0;
             for (size_t pad = TAB_WIDTH - (col % TAB_WIDTH); pad > 0; pad--) {
                 appendChar(' ');
             }

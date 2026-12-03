@@ -1146,6 +1146,21 @@ static FT_Face chooseSansFace(u32 cp)
     return s_sansFaces[0];
 }
 
+// Space Mono only covers Latin, so a Mono run carrying anything else (a backup
+// name typed in Hangul or kana, a localized line in the script log) borrows
+// the glyph from the system faces instead of drawing Space Mono's .notdef box.
+// ASCII always stays on Space Mono, so timestamps, title ids and sizes keep
+// their monospace grid exactly as before.
+static FT_Face chooseFace(FontFamily family, u32 cp)
+{
+    if (family == FontFamily::Mono && s_monoFace) {
+        if (cp < 0x80 || FT_Get_Char_Index(s_monoFace, cp) != 0) {
+            return s_monoFace;
+        }
+    }
+    return chooseSansFace(cp);
+}
+
 // Rasterize (or fetch) one glyph. Cell metrics replicate what SDL_ttf's
 // single-char render + SDL_FontCache produced: cellW is the surface width
 // (max(maxx, advance) - min(minx, 0)) and the pen advances by it; the bitmap
@@ -1168,7 +1183,7 @@ static const GlyphData* getGlyph(FontFamily family, FontInstance& inst, u32 cp)
         return &inst.glyphs.emplace(cp, tab).first->second;
     }
 
-    FT_Face face = family == FontFamily::Mono ? s_monoFace : chooseSansFace(cp);
+    FT_Face face = chooseFace(family, cp);
     if (!face || FT_Set_Char_Size(face, 0, inst.px << 6, 0, 0) != 0 || FT_Load_Char(face, cp, FT_LOAD_RENDER) != 0) {
         return nullptr;
     }
