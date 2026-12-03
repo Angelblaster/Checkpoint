@@ -9,7 +9,8 @@
     "nl": "Instellingen",
     "ja": "設定",
     "zh": "设置",
-    "ru": "Настройки"
+    "ru": "Настройки",
+    "ko": "설정"
   },
   "settings.saved_to": {
     "en": "saved to",
@@ -21,7 +22,8 @@
     "nl": "opgeslagen naar",
     "ja": "保存先:",
     "zh": "配置文件已保存至",
-    "ru": "сохранено в"
+    "ru": "сохранено в",
+    "ko": "저장 위치:"
   },
   "settings.cat.general": {
     "en": "General",
@@ -33,7 +35,8 @@
     "nl": "Algemeen",
     "ja": "一般",
     "zh": "通用",
-    "ru": "Основные"
+    "ru": "Основные",
+    "ko": "일반"
   },
   "settings.cat.library": {
     "en": "Library",
@@ -45,7 +48,8 @@
     "nl": "Bibliotheek",
     "ja": "ライブラリ",
     "zh": "资料库",
-    "ru": "Библиотека"
+    "ru": "Библиотека",
+    "ko": "라이브러리"
   },
   "settings.cat.save_folders": {
     "en": "Save folders",
@@ -57,7 +61,8 @@
     "nl": "Save-mappen",
     "ja": "セーブフォルダ",
     "zh": "存档位置",
-    "ru": "Папки сохранений"
+    "ru": "Папки сохранений",
+    "ko": "세이브 폴더"
   },
   "settings.cat.connectivity": {
     "en": "Connectivity",
@@ -69,7 +74,8 @@
     "nl": "Connectiviteit",
     "ja": "接続",
     "zh": "连接",
-    "ru": "Сеть"
+    "ru": "Сеть",
+    "ko": "연결"
   },
   "settings.cat.logs": {
     "en": "Logs",
@@ -81,7 +87,8 @@
     "nl": "Logs",
     "ja": "ログ",
     "zh": "日志",
-    "ru": "Логи"
+    "ru": "Логи",
+    "ko": "로그"
   },
   "settings.cat.about": {
     "en": "About",
@@ -93,7 +100,8 @@
     "nl": "Over",
     "ja": "情報",
     "zh": "关于",
-    "ru": "О программе"
+    "ru": "О программе",
+    "ko": "정보"
   },
   "settings.section.appearance": {
     "en": "APPEARANCE",
@@ -105,7 +113,8 @@
     "nl": "UITERLIJK",
     "ja": "外観",
     "zh": "外观",
-    "ru": "ВИД"
+    "ru": "ВИД",
+    "ko": "화면"
   },
   "settings.section.safety": {
     "en": "SAFETY",
@@ -117,7 +126,8 @@
     "nl": "VEILIGHEID",
     "ja": "安全性",
     "zh": "安全",
-    "ru": "БЕЗОПАСНОСТЬ"
+    "ru": "БЕЗОПАСНОСТЬ",
+    "ko": "안전"
   },
   "settings.section.updates": {
     "en": "UPDATES",
@@ -129,7 +139,8 @@
     "nl": "UPDATES",
     "ja": "アップデート",
     "zh": "更新",
-    "ru": "ОБНОВЛЕНИЯ"
+    "ru": "ОБНОВЛЕНИЯ",
+    "ko": "업데이트"
   },
   "settings.section.connectivity": {
     "en": "CONNECTIVITY",
@@ -141,7 +152,8 @@
     "nl": "CONNECTIVITEIT",
     "ja": "接続",
     "zh": "远程连接",
-    "ru": "СЕТЬ"
+    "ru": "СЕТЬ",
+    "ko": "연결"
   },
   "settings.section.logs": {
     "en": "LOGS",
@@ -153,7 +165,8 @@
     "nl": "LOGS",
     "ja": "ログ",
     "zh": "日志",
-    "ru": "ЛОГИ"
+    "ru": "ЛОГИ",
+    "ko": "로그"
   },
   "settings.section.favorites": {
     "en": "FAVORITES",
@@ -165,7 +178,8 @@
     "nl": "FAVORIETEN",
     "ja": "お気に入り",
     "zh": "收藏的游戏",
-    "ru": "ИЗБРАННОЕ"
+    "ru": "ИЗБРАННОЕ",
+    "ko": "즐겨찾기"
   },
   "settings.section.hidden": {
     "en": "HIDDEN TITLES",
@@ -177,7 +191,8 @@
     "nl": "VERBORGEN TITELS",
     "ja": "非表示タイトル",
     "zh": "隐藏的游戏",
-    "ru": "СКРЫТЫЕ ТАЙТЛЫ"
+    "ru": "СКРЫТЫЕ ТАЙТЛЫ",
+    "ko": "숨긴 타이틀"
   },
   "settings.section.user_folders": {
     "en": "USER SAVE FOLDERS",
@@ -189,7 +204,8 @@
     "nl": "GEBRUIKERS-SAVEMAPPEN",
     "ja": "ユーザーセーブフォルダ",
     "zh": "用户存档保存位置",
-    "ru": "ПАПКИ USER СОХРАНЕНИЙ"
+    "ru": "ПАПКИ USER СОХРАНЕНИЙ",
+    "ko": "사용자 세이브 폴더"
   },
   "settings.section.device_folders": {
     "en": "DEVICE SAVE FOLDERS",
@@ -201,7 +217,8 @@
     "nl": "APPARAAT-SAVEMAPPEN",
     "ja": "デバイスセーブフォルダ",
     "zh": "设备存档保存位置",
-    "ru": "ПАПКИ DEVICE СОХРАНЕНИЙ"
+    "ru": "ПАПКИ DEVICE СОХРАНЕНИЙ",
+    "ko": "기기 세이브 폴더"
   },
   "settings.section.about": {
     "en": "ABOUT",
@@ -213,7 +230,8 @@
     "nl": "OVER",
     "ja": "情報",
     "zh": "关于",
-    "ru": "О ПРОГРАММЕ"
+    "ru": "О ПРОГРАММЕ",
+    "ko": "정보"
   },
   "settings.section.credits": {
     "en": "CREDITS",
@@ -225,7 +243,8 @@
     "nl": "CREDITS",
     "ja": "クレジット",
     "zh": "鸣谢",
-    "ru": "РАЗРАБОТЧИКИ"
+    "ru": "РАЗРАБОТЧИКИ",
+    "ko": "크레딧"
   },
   "settings.general.theme": {
     "en": "Theme",
@@ -237,7 +256,8 @@
     "nl": "Thema",
     "ja": "テーマ",
     "zh": "主题",
-    "ru": "Тема"
+    "ru": "Тема",
+    "ko": "테마"
   },
   "settings.general.theme.sub": {
     "en": "Applies immediately",
@@ -249,7 +269,8 @@
     "nl": "Wordt direct toegepast",
     "ja": "すぐに反映されます",
     "zh": "立即生效",
-    "ru": "Применяется немедленно"
+    "ru": "Применяется немедленно",
+    "ko": "즉시 적용됩니다"
   },
   "settings.theme.dark": {
     "en": "Dark",
@@ -261,7 +282,8 @@
     "nl": "Donker",
     "ja": "ダーク",
     "zh": "深色",
-    "ru": "Темная"
+    "ru": "Темная",
+    "ko": "다크"
   },
   "settings.theme.light": {
     "en": "Light",
@@ -273,7 +295,8 @@
     "nl": "Licht",
     "ja": "ライト",
     "zh": "浅色",
-    "ru": "Светлая"
+    "ru": "Светлая",
+    "ko": "라이트"
   },
   "settings.general.language": {
     "en": "Language",
@@ -285,7 +308,8 @@
     "nl": "Taal",
     "ja": "言語",
     "zh": "语言",
-    "ru": "Язык"
+    "ru": "Язык",
+    "ko": "언어"
   },
   "settings.general.language.sub": {
     "en": "UI language",
@@ -297,7 +321,8 @@
     "nl": "Taal van de interface",
     "ja": "UIの言語",
     "zh": "界面语言",
-    "ru": "Язык интерфейса"
+    "ru": "Язык интерфейса",
+    "ko": "UI 표시 언어"
   },
   "settings.general.sort": {
     "en": "Default sort",
@@ -309,7 +334,8 @@
     "nl": "Standaard sortering",
     "ja": "デフォルトの並び順",
     "zh": "默认排序",
-    "ru": "Сортировка по умолчанию"
+    "ru": "Сортировка по умолчанию",
+    "ko": "기본 정렬"
   },
   "settings.general.sort.sub": {
     "en": "Order of the title grid at launch",
@@ -321,7 +347,8 @@
     "nl": "Volgorde van het titelraster bij opstarten",
     "ja": "起動時のタイトルグリッドの順序",
     "zh": "启动软件时，游戏列表的排序方式",
-    "ru": "Сортировка сетки тайтлов при запуске"
+    "ru": "Сортировка сетки тайтлов при запуске",
+    "ko": "실행 시 타이틀 목록의 정렬 순서"
   },
   "settings.general.confirm_restore": {
     "en": "Confirm before restore",
@@ -333,7 +360,8 @@
     "nl": "Bevestigen vóór herstellen",
     "ja": "リストア前に確認",
     "zh": "恢复存档前先确认",
-    "ru": "Подтвердить перед восстановлением"
+    "ru": "Подтвердить перед восстановлением",
+    "ko": "복원 전 확인"
   },
   "settings.general.confirm_restore.sub": {
     "en": "Ask before overwriting a save on restore",
@@ -345,7 +373,8 @@
     "nl": "Vragen voordat een save wordt overschreven bij herstellen",
     "ja": "リストア時にセーブを上書きする前に確認する",
     "zh": "恢复存档时，在覆盖现有存档前弹出提示",
-    "ru": "Спрашивать перед перезаписью сохранения"
+    "ru": "Спрашивать перед перезаписью сохранения",
+    "ko": "복원할 때 세이브를 덮어쓰기 전에 확인합니다"
   },
   "settings.general.quick_backup": {
     "en": "Skip backup name prompt",
@@ -357,7 +386,8 @@
     "nl": "Naam voor back-up overslaan",
     "ja": "バックアップ名の入力を省略",
     "zh": "备份存档时，跳过输入存档的名称",
-    "ru": "Пропустить ввод имени бэкапа"
+    "ru": "Пропустить ввод имени бэкапа",
+    "ko": "백업 이름 입력 건너뛰기"
   },
   "settings.general.quick_backup.sub": {
     "en": "Use the timestamp, no keyboard",
@@ -369,7 +399,8 @@
     "nl": "Gebruik de tijdstempel, geen toetsenbord",
     "ja": "キーボードを使わずタイムスタンプを使用",
     "zh": "使用时间戳命名存档备份，无需输入名称",
-    "ru": "Использовать дату и время, не отображать клавиатуру"
+    "ru": "Использовать дату и время, не отображать клавиатуру",
+    "ko": "키보드 없이 타임스탬프를 이름으로 사용합니다"
   },
   "settings.general.verify_restore": {
     "en": "Verify after restore",
@@ -381,7 +412,8 @@
     "nl": "Controleren na herstellen",
     "ja": "リストア後に検証",
     "zh": "恢复存档后校验",
-    "ru": "Проверить после восстановления"
+    "ru": "Проверить после восстановления",
+    "ko": "복원 후 검증"
   },
   "settings.general.verify_restore.sub": {
     "en": "Check the restored data matches the backup; slower on huge saves",
@@ -393,7 +425,8 @@
     "nl": "Controleert of de herstelde data overeenkomt met de back-up; trager bij enorme saves",
     "ja": "リストアしたデータがバックアップと一致するか確認（巨大なセーブでは時間がかかります）",
     "zh": "校验恢复后的数据是否与存档备份一致（大型存档的校验耗时会更长）",
-    "ru": "Проверить соответствие восстановленных данных бэкапу; медленнее на больших сохранениях"
+    "ru": "Проверить соответствие восстановленных данных бэкапу; медленнее на больших сохранениях",
+    "ko": "복원한 데이터가 백업과 같은지 확인합니다. 큰 세이브는 시간이 더 걸립니다"
   },
   "settings.general.auto_update": {
     "en": "Automatic updates",
@@ -405,7 +438,8 @@
     "nl": "Automatische updates",
     "ja": "自動アップデート",
     "zh": "自动更新",
-    "ru": "Автообновление"
+    "ru": "Автообновление",
+    "ko": "자동 업데이트"
   },
   "settings.general.auto_update.sub": {
     "en": "Check for updates at launch",
@@ -417,7 +451,8 @@
     "nl": "Controleer op updates bij het opstarten",
     "ja": "起動時にアップデートを確認",
     "zh": "启动时检查更新",
-    "ru": "Проверять обновления при запуске"
+    "ru": "Проверять обновления при запуске",
+    "ko": "실행 시 업데이트를 확인합니다"
   },
   "updater.update_available": {
     "en": "Checkpoint {0} is available. Download and install it?",
@@ -429,7 +464,8 @@
     "nl": "Checkpoint {0} is beschikbaar. Downloaden en installeren?",
     "ja": "Checkpoint {0} が利用可能です。ダウンロードしてインストールしますか？",
     "zh": "Checkpoint {0} 可用。要下载并安装吗？",
-    "ru": "Доступен Checkpoint {0}. Скачать и установить?"
+    "ru": "Доступен Checkpoint {0}. Скачать и установить?",
+    "ko": "Checkpoint {0} 업데이트가 있습니다. 다운로드하여 설치하시겠습니까?"
   },
   "updater.install_failed": {
     "en": "The update could not be downloaded or installed.",
@@ -441,7 +477,8 @@
     "nl": "De update kon niet worden gedownload of geïnstalleerd.",
     "ja": "アップデートをダウンロードまたはインストールできませんでした。",
     "zh": "无法下载或安装更新。",
-    "ru": "Не удалось скачать или установить обновление."
+    "ru": "Не удалось скачать или установить обновление.",
+    "ko": "업데이트를 다운로드하거나 설치하지 못했습니다."
   },
   "updater.downloading": {
     "en": "Downloading Checkpoint {0}",
@@ -453,7 +490,8 @@
     "nl": "Checkpoint {0} downloaden",
     "ja": "Checkpoint {0} をダウンロード中",
     "zh": "正在下载 Checkpoint {0}",
-    "ru": "Загрузка Checkpoint {0}"
+    "ru": "Загрузка Checkpoint {0}",
+    "ko": "Checkpoint {0} 다운로드 중"
   },
   "updater.installing": {
     "en": "Installing the update",
@@ -465,7 +503,8 @@
     "nl": "Update installeren",
     "ja": "アップデートをインストール中",
     "zh": "正在安装更新",
-    "ru": "Установка обновления"
+    "ru": "Установка обновления",
+    "ko": "업데이트 설치 중"
   },
   "updater.keep_awake": {
     "en": "Do not turn off the console",
@@ -477,7 +516,8 @@
     "nl": "Zet de console niet uit",
     "ja": "本体の電源を切らないでください",
     "zh": "请勿关闭主机",
-    "ru": "Не выключайте консоль"
+    "ru": "Не выключайте консоль",
+    "ko": "본체의 전원을 끄지 마십시오"
   },
   "settings.conn.ftp": {
     "en": "FTP server",
@@ -489,7 +529,8 @@
     "nl": "FTP-server",
     "ja": "FTPサーバー",
     "zh": "FTP 服务器",
-    "ru": "FTP-сервер"
+    "ru": "FTP-сервер",
+    "ko": "FTP 서버"
   },
   "settings.conn.ftp.sub": {
     "en": "Browse backups from a computer",
@@ -501,7 +542,8 @@
     "nl": "Blader door back-ups vanaf een computer",
     "ja": "パソコンからバックアップを閲覧",
     "zh": "从电脑浏览TF卡根目录",
-    "ru": "Просмотреть бэкапы через компьютер"
+    "ru": "Просмотреть бэкапы через компьютер",
+    "ko": "PC에서 백업 파일을 탐색합니다"
   },
   "settings.conn.mtp": {
     "en": "USB (MTP)",
@@ -513,7 +555,8 @@
     "nl": "USB (MTP)",
     "ja": "USB (MTP)",
     "zh": "USB (MTP)",
-    "ru": "USB (MTP)"
+    "ru": "USB (MTP)",
+    "ko": "USB (MTP)"
   },
   "settings.conn.mtp.sub": {
     "en": "Browse the SD card over the USB cable",
@@ -525,7 +568,8 @@
     "nl": "Blader door de SD-kaart via de USB-kabel",
     "ja": "USBケーブルでSDカードを閲覧",
     "zh": "通过 USB 线浏览 TF 卡",
-    "ru": "Просмотр SD-карты через USB-кабель"
+    "ru": "Просмотр SD-карты через USB-кабель",
+    "ko": "USB 케이블로 SD 카드를 탐색합니다"
   },
   "settings.conn.mtp.waiting": {
     "en": "· waiting for a PC",
@@ -537,7 +581,8 @@
     "nl": "· wacht op een pc",
     "ja": "· パソコンを待機中",
     "zh": "· 等待电脑连接",
-    "ru": "· ожидание ПК"
+    "ru": "· ожидание ПК",
+    "ko": "· PC 연결 대기 중"
   },
   "settings.conn.mtp.connected": {
     "en": "· connected",
@@ -549,7 +594,8 @@
     "nl": "· verbonden",
     "ja": "· 接続済み",
     "zh": "· 已连接",
-    "ru": "· подключено"
+    "ru": "· подключено",
+    "ko": "· 연결됨"
   },
   "settings.conn.mtp.unavailable": {
     "en": "· USB unavailable",
@@ -561,7 +607,8 @@
     "nl": "· usb niet beschikbaar",
     "ja": "· USBを使用できません",
     "zh": "· USB 不可用",
-    "ru": "· USB недоступен"
+    "ru": "· USB недоступен",
+    "ko": "· USB 사용 불가"
   },
   "settings.conn.receive_pin": {
     "en": "Receive PIN",
@@ -573,7 +620,8 @@
     "nl": "Ontvangst-pincode",
     "ja": "受信PIN",
     "zh": "接收 PIN 码",
-    "ru": "PIN приёма"
+    "ru": "PIN приёма",
+    "ko": "수신 PIN"
   },
   "settings.conn.receive_pin.sub": {
     "en": "Fixed PIN for incoming transfers",
@@ -585,7 +633,8 @@
     "nl": "Vaste pincode voor inkomende overdrachten",
     "ja": "受信転送に使う固定PIN",
     "zh": "用于接收传输的固定 PIN 码",
-    "ru": "Постоянный PIN для входящих передач"
+    "ru": "Постоянный PIN для входящих передач",
+    "ko": "백업을 받을 때 사용할 고정 PIN"
   },
   "settings.conn.receive_pin.random": {
     "en": "Random",
@@ -597,7 +646,8 @@
     "nl": "Willekeurig",
     "ja": "ランダム",
     "zh": "随机",
-    "ru": "Случайный"
+    "ru": "Случайный",
+    "ko": "무작위"
   },
   "settings.conn.receive_pin.prompt": {
     "en": "4-digit PIN (0 = random each time)",
@@ -609,7 +659,8 @@
     "nl": "Pincode van 4 cijfers (0 = elke keer willekeurig)",
     "ja": "4桁のPIN(0 = 毎回ランダム)",
     "zh": "4 位 PIN 码（0 = 每次随机）",
-    "ru": "PIN из 4 цифр (0 = случайный каждый раз)"
+    "ru": "PIN из 4 цифр (0 = случайный каждый раз)",
+    "ko": "4자리 PIN (0 = 매번 무작위)"
   },
   "settings.conn.server_port": {
     "en": "Server port",
@@ -621,7 +672,8 @@
     "nl": "Serverpoort",
     "ja": "サーバーポート",
     "zh": "服务器端口",
-    "ru": "Порт сервера"
+    "ru": "Порт сервера",
+    "ko": "서버 포트"
   },
   "settings.conn.server_port.sub": {
     "en": "Transfers and logs (applies on restart)",
@@ -633,7 +685,8 @@
     "nl": "Overdrachten en logs (na herstart)",
     "ja": "転送とログ用(再起動後に反映)",
     "zh": "用于传输和日志（重启后生效）",
-    "ru": "Передачи и логи (после перезапуска)"
+    "ru": "Передачи и логи (после перезапуска)",
+    "ko": "전송 및 로그용 (재시작 후 적용)"
   },
   "settings.conn.server_port.prompt": {
     "en": "Port (1024-65535, default 8000)",
@@ -645,7 +698,8 @@
     "nl": "Poort (1024-65535, standaard 8000)",
     "ja": "ポート(1024-65535、既定は8000)",
     "zh": "端口（1024-65535，默认 8000）",
-    "ru": "Порт (1024-65535, по умолчанию 8000)"
+    "ru": "Порт (1024-65535, по умолчанию 8000)",
+    "ko": "포트 (1024-65535, 기본값 8000)"
   },
   "settings.conn.running": {
     "en": "· running",
@@ -657,7 +711,8 @@
     "nl": "· actief",
     "ja": "· 実行中",
     "zh": "· 运行中",
-    "ru": "· запущен"
+    "ru": "· запущен",
+    "ko": "· 실행 중"
   },
   "settings.conn.running_on": {
     "en": "· running on {0}:50000",
@@ -669,7 +724,8 @@
     "nl": "· actief op {0}:50000",
     "ja": "· {0}:50000 で実行中",
     "zh": "· 正在 {0}:50000 上运行",
-    "ru": "· запущен на {0}:50000"
+    "ru": "· запущен на {0}:50000",
+    "ko": "· {0}:50000에서 실행 중"
   },
   "settings.conn.log_server": {
     "en": "Log server",
@@ -681,7 +737,8 @@
     "nl": "Logserver",
     "ja": "ログサーバー",
     "zh": "日志服务",
-    "ru": "Сервер логов"
+    "ru": "Сервер логов",
+    "ko": "로그 서버"
   },
   "settings.conn.full_log": {
     "en": "Full log file",
@@ -693,7 +750,8 @@
     "nl": "Volledig logbestand",
     "ja": "完全なログファイル",
     "zh": "完整日志文件",
-    "ru": "Полный файл логов"
+    "ru": "Полный файл логов",
+    "ko": "전체 로그 파일"
   },
   "settings.library.unfavorite": {
     "en": "Unfavorite",
@@ -705,7 +763,8 @@
     "nl": "Favoriet verwijderen",
     "ja": "お気に入り解除",
     "zh": "取消收藏",
-    "ru": "Убрать из избранного"
+    "ru": "Убрать из избранного",
+    "ko": "즐겨찾기 해제"
   },
   "settings.library.add_favorite": {
     "en": "Add a favorite",
@@ -717,7 +776,8 @@
     "nl": "Favoriet toevoegen",
     "ja": "お気に入りを追加",
     "zh": "添加收藏",
-    "ru": "Добавить в избранное"
+    "ru": "Добавить в избранное",
+    "ko": "즐겨찾기 추가"
   },
   "settings.library.add_favorite.sub": {
     "en": "Pin a title to the top of the grid",
@@ -729,7 +789,8 @@
     "nl": "Zet een titel bovenaan het raster vast",
     "ja": "タイトルをグリッドの先頭に固定",
     "zh": "将游戏固定至列表顶部",
-    "ru": "Закрепить тайтл вверху сетки"
+    "ru": "Закрепить тайтл вверху сетки",
+    "ko": "타이틀을 목록 맨 위에 고정합니다"
   },
   "settings.library.unhide": {
     "en": "Unhide",
@@ -741,7 +802,8 @@
     "nl": "Zichtbaar maken",
     "ja": "表示に戻す",
     "zh": "取消隐藏",
-    "ru": "Отображать"
+    "ru": "Отображать",
+    "ko": "숨김 해제"
   },
   "settings.library.hide_title": {
     "en": "Hide a title",
@@ -753,7 +815,8 @@
     "nl": "Een titel verbergen",
     "ja": "タイトルを非表示",
     "zh": "隐藏游戏",
-    "ru": "Скрыть тайтл"
+    "ru": "Скрыть тайтл",
+    "ko": "타이틀 숨기기"
   },
   "settings.library.hide_title.sub": {
     "en": "Remove a title from the grid",
@@ -765,7 +828,8 @@
     "nl": "Een titel uit het raster verwijderen",
     "ja": "タイトルをグリッドから除外",
     "zh": "将游戏从列表中隐藏",
-    "ru": "Убрать тайтл из сетки"
+    "ru": "Убрать тайтл из сетки",
+    "ko": "타이틀을 목록에서 숨깁니다"
   },
   "settings.pill.add": {
     "en": "+ Add",
@@ -777,7 +841,8 @@
     "nl": "+ Toevoegen",
     "ja": "+ 追加",
     "zh": "+ 添加",
-    "ru": "+ Добавить"
+    "ru": "+ Добавить",
+    "ko": "+ 추가"
   },
   "settings.pill.remove": {
     "en": "Remove",
@@ -789,7 +854,8 @@
     "nl": "Verwijderen",
     "ja": "削除",
     "zh": "移除",
-    "ru": "Убрать"
+    "ru": "Убрать",
+    "ko": "제거"
   },
   "settings.folders.add_save": {
     "en": "Add a save folder",
@@ -801,7 +867,8 @@
     "nl": "Save-map toevoegen",
     "ja": "セーブフォルダを追加",
     "zh": "添加存档来源目录",
-    "ru": "Добавить папку сохранения"
+    "ru": "Добавить папку сохранения",
+    "ko": "세이브 폴더 추가"
   },
   "settings.folders.add_save.sub": {
     "en": "Pick a title, then an extra folder for its saves",
@@ -813,7 +880,8 @@
     "nl": "Kies een titel en daarna een extra map voor de saves",
     "ja": "タイトルを選び、セーブ用の追加フォルダを選択",
     "zh": "为所选游戏添加一个额外的存档读取目录（该目录中的存档也会被Checkpoint读取并显示）",
-    "ru": "Выберите тайтл, а затем дополнительную папку для его сохранений"
+    "ru": "Выберите тайтл, а затем дополнительную папку для его сохранений",
+    "ko": "타이틀을 고른 뒤 세이브용 추가 폴더를 선택합니다"
   },
   "settings.folders.add_device": {
     "en": "Add a device save folder",
@@ -825,7 +893,8 @@
     "nl": "Apparaat-savemap toevoegen",
     "ja": "デバイスセーブフォルダを追加",
     "zh": "添加设备存档来源目录",
-    "ru": "Добавить папку device сохранений"
+    "ru": "Добавить папку device сохранений",
+    "ko": "기기 세이브 폴더 추가"
   },
   "settings.folders.add_device.sub": {
     "en": "Pick a title, then an extra folder for its device saves",
@@ -837,7 +906,8 @@
     "nl": "Kies een titel en daarna een extra map voor de apparaatsaves",
     "ja": "タイトルを選び、デバイスセーブ用の追加フォルダを選択",
     "zh": "选择一款游戏，然后添加一个包含其设备存档的目录",
-    "ru": "Выберите тайтл, а затем дополнительную папку для его device сохранений"
+    "ru": "Выберите тайтл, а затем дополнительную папку для его device сохранений",
+    "ko": "타이틀을 고른 뒤 기기 세이브용 추가 폴더를 선택합니다"
   },
   "settings.folders.choose_title": {
     "en": "Choose a title",
@@ -849,7 +919,8 @@
     "nl": "Kies een titel",
     "ja": "タイトルを選択",
     "zh": "选择游戏",
-    "ru": "Выберите тайтл"
+    "ru": "Выберите тайтл",
+    "ko": "타이틀 선택"
   },
   "settings.folders.choose_folder": {
     "en": "Choose a save folder",
@@ -861,7 +932,8 @@
     "nl": "Kies een savemap",
     "ja": "セーブフォルダを選択",
     "zh": "选择一个包含该游戏存档的目录",
-    "ru": "Выберите папку сохранения"
+    "ru": "Выберите папку сохранения",
+    "ko": "세이브 폴더 선택"
   },
   "settings.about.version": {
     "en": "Version",
@@ -873,7 +945,8 @@
     "nl": "Versie",
     "ja": "バージョン",
     "zh": "版本",
-    "ru": "Версия"
+    "ru": "Версия",
+    "ko": "버전"
   },
   "settings.about.author": {
     "en": "Author",
@@ -885,7 +958,8 @@
     "nl": "Auteur",
     "ja": "作者",
     "zh": "作者",
-    "ru": "Автор"
+    "ru": "Автор",
+    "ko": "제작자"
   },
   "settings.about.source": {
     "en": "Source",
@@ -897,7 +971,8 @@
     "nl": "Bron",
     "ja": "ソース",
     "zh": "源码",
-    "ru": "Исходный код"
+    "ru": "Исходный код",
+    "ko": "소스 코드"
   },
   "settings.logs.empty": {
     "en": "No logs yet.",
@@ -909,7 +984,8 @@
     "nl": "Nog geen logs.",
     "ja": "ログはまだありません。",
     "zh": "暂无日志。",
-    "ru": "Нет логов."
+    "ru": "Нет логов.",
+    "ko": "아직 로그가 없습니다."
   },
   "hint.open": {
     "en": "Open",
@@ -921,7 +997,8 @@
     "nl": "Openen",
     "ja": "開く",
     "zh": "打开",
-    "ru": "Открыть"
+    "ru": "Открыть",
+    "ko": "열기"
   },
   "hint.back": {
     "en": "Back",
@@ -933,7 +1010,8 @@
     "nl": "Terug",
     "ja": "戻る",
     "zh": "返回",
-    "ru": "Назад"
+    "ru": "Назад",
+    "ko": "뒤로"
   },
   "hint.scroll": {
     "en": "Scroll",
@@ -945,7 +1023,8 @@
     "nl": "Scrollen",
     "ja": "スクロール",
     "zh": "滚动",
-    "ru": "Прокрутка"
+    "ru": "Прокрутка",
+    "ko": "스크롤"
   },
   "hint.categories": {
     "en": "Categories",
@@ -957,7 +1036,8 @@
     "nl": "Categorieën",
     "ja": "カテゴリ",
     "zh": "类别",
-    "ru": "Категории"
+    "ru": "Категории",
+    "ko": "카테고리"
   },
   "hint.change": {
     "en": "Change",
@@ -969,7 +1049,8 @@
     "nl": "Wijzigen",
     "ja": "変更",
     "zh": "更改",
-    "ru": "Изменить"
+    "ru": "Изменить",
+    "ko": "변경"
   },
   "hint.select": {
     "en": "Select",
@@ -981,7 +1062,8 @@
     "nl": "Selecteren",
     "ja": "選択",
     "zh": "选择",
-    "ru": "Выбрать"
+    "ru": "Выбрать",
+    "ko": "선택"
   },
   "hint.sort": {
     "en": "Sort",
@@ -993,7 +1075,8 @@
     "nl": "Sorteren",
     "ja": "並び替え",
     "zh": "排序",
-    "ru": "Сортировать"
+    "ru": "Сортировать",
+    "ko": "정렬"
   },
   "hint.multiselect": {
     "en": "Multi-select",
@@ -1005,7 +1088,8 @@
     "nl": "Meervoudige selectie",
     "ja": "複数選択",
     "zh": "多选",
-    "ru": "Мультивыбор"
+    "ru": "Мультивыбор",
+    "ko": "다중 선택"
   },
   "hint.settings": {
     "en": "Settings",
@@ -1017,7 +1101,8 @@
     "nl": "Instellingen",
     "ja": "設定",
     "zh": "设置",
-    "ru": "Настройки"
+    "ru": "Настройки",
+    "ko": "설정"
   },
   "hint.menu": {
     "en": "Menu",
@@ -1029,7 +1114,8 @@
     "nl": "Menu",
     "ja": "メニュー",
     "zh": "菜单",
-    "ru": "Меню"
+    "ru": "Меню",
+    "ko": "메뉴"
   },
   "hint.confirm": {
     "en": "Confirm",
@@ -1041,7 +1127,8 @@
     "nl": "Bevestigen",
     "ja": "確定",
     "zh": "确认",
-    "ru": "Подтвердить"
+    "ru": "Подтвердить",
+    "ko": "확인"
   },
   "common.unavailable": {
     "en": "Unavailable",
@@ -1053,7 +1140,8 @@
     "nl": "Niet beschikbaar",
     "ja": "利用不可",
     "zh": "不可用",
-    "ru": "Недоступно"
+    "ru": "Недоступно",
+    "ko": "사용 불가"
   },
   "common.yes": {
     "en": "Yes",
@@ -1065,7 +1153,8 @@
     "nl": "Ja",
     "ja": "はい",
     "zh": "是",
-    "ru": "Да"
+    "ru": "Да",
+    "ko": "예"
   },
   "common.no": {
     "en": "No",
@@ -1077,7 +1166,8 @@
     "nl": "Nee",
     "ja": "いいえ",
     "zh": "否",
-    "ru": "Нет"
+    "ru": "Нет",
+    "ko": "아니요"
   },
   "common.cancel": {
     "en": "Cancel",
@@ -1089,7 +1179,8 @@
     "nl": "Annuleren",
     "ja": "キャンセル",
     "zh": "取消",
-    "ru": "Отменить"
+    "ru": "Отменить",
+    "ko": "취소"
   },
   "common.error": {
     "en": "Error",
@@ -1101,7 +1192,8 @@
     "nl": "Fout",
     "ja": "エラー",
     "zh": "错误",
-    "ru": "Ошибка"
+    "ru": "Ошибка",
+    "ko": "오류"
   },
   "overlay.choose": {
     "en": "Choose",
@@ -1113,7 +1205,8 @@
     "nl": "Kiezen",
     "ja": "選択",
     "zh": "选择",
-    "ru": "Выбрать"
+    "ru": "Выбрать",
+    "ko": "선택"
   },
   "overlay.open": {
     "en": "Open",
@@ -1125,7 +1218,8 @@
     "nl": "Openen",
     "ja": "開く",
     "zh": "打开",
-    "ru": "Открыть"
+    "ru": "Открыть",
+    "ko": "열기"
   },
   "overlay.use_folder": {
     "en": "Use folder",
@@ -1137,7 +1231,8 @@
     "nl": "Map gebruiken",
     "ja": "このフォルダを使用",
     "zh": "使用该目录",
-    "ru": "Использовать папку"
+    "ru": "Использовать папку",
+    "ko": "이 폴더 사용"
   },
   "overlay.up": {
     "en": "Up",
@@ -1149,7 +1244,8 @@
     "nl": "Omhoog",
     "ja": "上へ",
     "zh": "上一级",
-    "ru": "Вверх"
+    "ru": "Вверх",
+    "ko": "상위 폴더"
   },
   "overlay.no_subfolders": {
     "en": "No sub-folders here.",
@@ -1161,7 +1257,8 @@
     "nl": "Geen submappen hier.",
     "ja": "サブフォルダがありません。",
     "zh": "此处没有子目录",
-    "ru": "Нет подпапок."
+    "ru": "Нет подпапок.",
+    "ko": "하위 폴더가 없습니다."
   },
   "overlay.use_folder_hint": {
     "en": "Press X to use this folder.",
@@ -1173,7 +1270,8 @@
     "nl": "Druk op X om deze map te gebruiken.",
     "ja": "Xボタンでこのフォルダを使用します。",
     "zh": "按 X 键使用此目录",
-    "ru": "Нажмите X, чтобы использовать эту папку."
+    "ru": "Нажмите X, чтобы использовать эту папку.",
+    "ko": "X 버튼을 눌러 이 폴더를 사용합니다."
   },
   "outcome.mount": {
     "en": "Failed to mount save.",
@@ -1185,7 +1283,8 @@
     "nl": "Kon save niet koppelen.",
     "ja": "セーブのマウントに失敗しました。",
     "zh": "无法挂载存档",
-    "ru": "Не удалось смонтировать сохранение."
+    "ru": "Не удалось смонтировать сохранение.",
+    "ko": "세이브를 마운트하지 못했습니다."
   },
   "outcome.delete_dst": {
     "en": "Failed to delete the existing backup\ndirectory recursively.",
@@ -1197,7 +1296,8 @@
     "nl": "Kon de bestaande back-upmap niet recursief verwijderen.",
     "ja": "既存のバックアップフォルダを再帰的に削除できませんでした。",
     "zh": "无法删除现有备份目录与其所包含的全部文件",
-    "ru": "Не удалось рекурсивно удалить папку\nсуществующего бэкапа."
+    "ru": "Не удалось рекурсивно удалить папку\nсуществующего бэкапа.",
+    "ko": "기존 백업 폴더를\n삭제하지 못했습니다."
   },
   "outcome.create_dst": {
     "en": "Failed to create destination directory.",
@@ -1209,7 +1309,8 @@
     "nl": "Kon doelmap niet aanmaken.",
     "ja": "出力先フォルダを作成できませんでした。",
     "zh": "无法创建目标目录",
-    "ru": "Не удалось создать папку назначения."
+    "ru": "Не удалось создать папку назначения.",
+    "ko": "대상 폴더를 만들지 못했습니다."
   },
   "outcome.backup_failed": {
     "en": "Failed to backup save.",
@@ -1221,7 +1322,8 @@
     "nl": "Back-up van save mislukt.",
     "ja": "セーブのバックアップに失敗しました。",
     "zh": "存档备份失败",
-    "ru": "Не удалось создать бэкап сохранения."
+    "ru": "Не удалось создать бэкап сохранения.",
+    "ko": "세이브를 백업하지 못했습니다."
   },
   "outcome.delete_save": {
     "en": "Failed to delete save.",
@@ -1233,7 +1335,8 @@
     "nl": "Kon save niet verwijderen.",
     "ja": "セーブの削除に失敗しました。",
     "zh": "存档删除失败",
-    "ru": "Не удалось удалить сохранение."
+    "ru": "Не удалось удалить сохранение.",
+    "ko": "세이브를 삭제하지 못했습니다."
   },
   "outcome.commit": {
     "en": "Failed to commit to save device.",
@@ -1245,7 +1348,8 @@
     "nl": "Kon niet vastleggen op save-apparaat.",
     "ja": "セーブデバイスへのコミットに失敗しました。",
     "zh": "无法将存档写入到存储设备",
-    "ru": "Не удалось записать данные сохранения на устройство."
+    "ru": "Не удалось записать данные сохранения на устройство.",
+    "ko": "세이브 데이터를 커밋하지 못했습니다."
   },
   "outcome.restore_failed": {
     "en": "Failed to restore save.",
@@ -1257,7 +1361,8 @@
     "nl": "Herstellen van save mislukt.",
     "ja": "セーブのリストアに失敗しました。",
     "zh": "存档恢复失败",
-    "ru": "Не удалось восстановить сохранение."
+    "ru": "Не удалось восстановить сохранение.",
+    "ko": "세이브를 복원하지 못했습니다."
   },
   "outcome.verify_failed": {
     "en": "Restored save does not match the backup. See the log.",
@@ -1269,7 +1374,8 @@
     "nl": "De herstelde save komt niet overeen met de back-up. Zie het logbestand.",
     "ja": "リストアしたセーブがバックアップと一致しません。ログを確認してください。",
     "zh": "恢复的存档与备份不一致，请查看日志",
-    "ru": "Восстановленное сохранение не совпадает с резервной копией. Смотрите журнал."
+    "ru": "Восстановленное сохранение не совпадает с резервной копией. Смотрите журнал.",
+    "ko": "복원한 세이브가 백업과 일치하지 않습니다. 로그를 확인하십시오."
   },
   "main.backup": {
     "en": "Backup",
@@ -1281,7 +1387,8 @@
     "nl": "Back-up",
     "ja": "バックアップ",
     "zh": "备份存档",
-    "ru": "Бэкап"
+    "ru": "Бэкап",
+    "ko": "백업"
   },
   "main.restore": {
     "en": "Restore",
@@ -1293,7 +1400,8 @@
     "nl": "Herstellen",
     "ja": "リストア",
     "zh": "恢复存档",
-    "ru": "Восстановить"
+    "ru": "Восстановить",
+    "ko": "복원"
   },
   "main.play_time": {
     "en": "Play time",
@@ -1305,7 +1413,8 @@
     "nl": "Speeltijd",
     "ja": "プレイ時間",
     "zh": "游戏时长",
-    "ru": "Время в игре"
+    "ru": "Время в игре",
+    "ko": "플레이 시간"
   },
   "main.backups_count": {
     "en": "BACKUPS · {0}",
@@ -1317,7 +1426,8 @@
     "nl": "BACK-UPS · {0}",
     "ja": "バックアップ · {0}",
     "zh": "现有{0}个备份",
-    "ru": "БЭКАПЫ · {0}"
+    "ru": "БЭКАПЫ · {0}",
+    "ko": "백업 · {0}"
   },
   "main.backup_n_title": {
     "en": "Backup {0} title",
@@ -1329,7 +1439,8 @@
     "nl": "Back-up {0} titel",
     "ja": "{0}件のタイトルをバックアップ",
     "zh": "备份 {0} 个游戏",
-    "ru": "Бэкап {0} тайтла"
+    "ru": "Бэкап {0} тайтла",
+    "ko": "타이틀 {0}개 백업"
   },
   "main.backup_n_titles": {
     "en": "Backup {0} titles",
@@ -1341,7 +1452,8 @@
     "nl": "Back-up {0} titels",
     "ja": "{0}件のタイトルをバックアップ",
     "zh": "备份 {0} 个游戏",
-    "ru": "Бэкап тайтлов: {0}"
+    "ru": "Бэкап тайтлов: {0}",
+    "ko": "타이틀 {0}개 백업"
   },
   "main.copying": {
     "en": "Copying files",
@@ -1353,7 +1465,8 @@
     "nl": "Bestanden kopiëren",
     "ja": "ファイルをコピー中",
     "zh": "正在复制文件",
-    "ru": "Копирование файлов"
+    "ru": "Копирование файлов",
+    "ko": "파일 복사"
   },
   "main.mode.backup": {
     "en": "Backup",
@@ -1365,7 +1478,8 @@
     "nl": "Back-up",
     "ja": "バックアップ",
     "zh": "备份",
-    "ru": "Бэкап"
+    "ru": "Бэкап",
+    "ko": "백업"
   },
   "main.mode.restore": {
     "en": "Restore",
@@ -1377,7 +1491,8 @@
     "nl": "Herstel",
     "ja": "リストア",
     "zh": "恢复",
-    "ru": "Восстановление"
+    "ru": "Восстановление",
+    "ko": "복원"
   },
   "main.mode.clearing": {
     "en": "Clearing",
@@ -1389,7 +1504,8 @@
     "nl": "Opschonen",
     "ja": "消去",
     "zh": "清理",
-    "ru": "Очистка"
+    "ru": "Очистка",
+    "ko": "기존 데이터 삭제"
   },
   "main.mode.verify": {
     "en": "Verification",
@@ -1401,7 +1517,8 @@
     "nl": "Verificatie",
     "ja": "検証",
     "zh": "校验",
-    "ru": "Проверка"
+    "ru": "Проверка",
+    "ko": "검증"
   },
   "main.mode.extracting_package": {
     "en": "Extracting package",
@@ -1413,7 +1530,8 @@
     "nl": "Pakket uitpakken",
     "ja": "パッケージ展開",
     "zh": "软件包解压",
-    "ru": "Распаковка пакета"
+    "ru": "Распаковка пакета",
+    "ko": "패키지 압축 해제"
   },
   "main.mode.sending_backup": {
     "en": "Sending backup",
@@ -1425,7 +1543,8 @@
     "nl": "Back-up verzenden",
     "ja": "バックアップ送信",
     "zh": "发送备份",
-    "ru": "Отправка бэкапа"
+    "ru": "Отправка бэкапа",
+    "ko": "백업 전송"
   },
   "main.in_progress": {
     "en": "{0} in progress...",
@@ -1437,7 +1556,8 @@
     "nl": "{0} bezig...",
     "ja": "{0}実行中...",
     "zh": "{0} 进行中...",
-    "ru": "{0} в процессе..."
+    "ru": "{0} в процессе...",
+    "ko": "{0} 진행 중..."
   },
   "main.to_cancel": {
     "en": "to cancel",
@@ -1449,7 +1569,8 @@
     "nl": "om te annuleren",
     "ja": "でキャンセル",
     "zh": "取消",
-    "ru": "для отмены"
+    "ru": "для отмены",
+    "ko": "취소"
   },
   "main.save_n": {
     "en": "Save {0} / {1}",
@@ -1461,7 +1582,8 @@
     "nl": "Save {0} / {1}",
     "ja": "セーブ {0} / {1}",
     "zh": "存档 {0} / {1}",
-    "ru": "Сохранение {0} / {1}"
+    "ru": "Сохранение {0} / {1}",
+    "ko": "세이브 {0} / {1}"
   },
   "main.file_n": {
     "en": "File {0} / {1}",
@@ -1473,7 +1595,8 @@
     "nl": "Bestand {0} / {1}",
     "ja": "ファイル {0} / {1}",
     "zh": "文件 {0} / {1}",
-    "ru": "Файл {0} / {1}"
+    "ru": "Файл {0} / {1}",
+    "ko": "파일 {0} / {1}"
   },
   "main.backup_cancelled": {
     "en": "Backup cancelled.",
@@ -1485,7 +1608,8 @@
     "nl": "Back-up geannuleerd.",
     "ja": "バックアップをキャンセルしました。",
     "zh": "已取消备份",
-    "ru": "Бэкап отменен."
+    "ru": "Бэкап отменен.",
+    "ko": "백업을 취소했습니다."
   },
   "main.backup_success": {
     "en": "Progress correctly saved to disk.",
@@ -1497,7 +1621,8 @@
     "nl": "Voortgang correct op schijf opgeslagen.",
     "ja": "進行状況はディスクに正しく保存されました。",
     "zh": "存档已成功保存到存储设备中",
-    "ru": "Прогресс успешно сохранен на диск."
+    "ru": "Прогресс успешно сохранен на диск.",
+    "ko": "진행 상황이 SD 카드에 정상적으로 저장되었습니다."
   },
   "main.backup_success_fallback": {
     "en": "Progress correctly saved to disk.\nSystem keyboard applet was not\naccessible. The suggested destination\nfolder was used instead.",
@@ -1509,7 +1634,8 @@
     "nl": "Voortgang correct op schijf opgeslagen.\nHet systeemtoetsenbord was niet\nbeschikbaar. De voorgestelde doelmap\nis in plaats daarvan gebruikt.",
     "ja": "進行状況はディスクに正しく保存されました。\nシステムキーボードアプレットを利用できなかったため、推奨される保存先フォルダが使用されました。",
     "zh": "存档已成功保存到存储设备中\n无法打开系统键盘，已自动使用建议的备份目录名称",
-    "ru": "Прогресс успешно сохранен на диск.\nСистемный апплет клавиатуры был\nнедоступен. Было использовано рекомендуемое\nимя папки."
+    "ru": "Прогресс успешно сохранен на диск.\nСистемный апплет клавиатуры был\nнедоступен. Было использовано рекомендуемое\nимя папки.",
+    "ko": "진행 상황이 SD 카드에 정상적으로 저장되었습니다.\n시스템 키보드를 사용할 수 없어\n추천 폴더 이름으로 저장했습니다."
   },
   "main.restore_success": {
     "en": "{0}\nhas been restored successfully.",
@@ -1521,7 +1647,8 @@
     "nl": "{0}\nis succesvol hersteld.",
     "ja": "{0}\nを正常にリストアしました。",
     "zh": "{0}\n已成功恢复。",
-    "ru": "{0}\nуспешно восстановлен."
+    "ru": "{0}\nуспешно восстановлен.",
+    "ko": "{0}\n복원이 완료되었습니다."
   },
   "main.confirm_restore": {
     "en": "Restore selected save?",
@@ -1533,7 +1660,8 @@
     "nl": "Geselecteerde save herstellen?",
     "ja": "選択したセーブをリストアしますか?",
     "zh": "要恢复所选的存档吗？",
-    "ru": "Восстановить выбранное сохранение?"
+    "ru": "Восстановить выбранное сохранение?",
+    "ko": "선택한 세이브를 복원하시겠습니까?"
   },
   "main.confirm_delete": {
     "en": "Delete selected backup?",
@@ -1545,7 +1673,8 @@
     "nl": "Geselecteerde back-up verwijderen?",
     "ja": "選択したバックアップを削除しますか?",
     "zh": "是否删除所选备份？",
-    "ru": "Удалить выбранный бэкап?"
+    "ru": "Удалить выбранный бэкап?",
+    "ko": "선택한 백업을 삭제하시겠습니까?"
   },
   "main.confirm_backup_save": {
     "en": "Backup selected save?",
@@ -1557,7 +1686,8 @@
     "nl": "Back-up maken van geselecteerde save?",
     "ja": "選択したセーブをバックアップしますか?",
     "zh": "要备份所选的存档吗？",
-    "ru": "Сделать бэкап выбранного сохранения?"
+    "ru": "Сделать бэкап выбранного сохранения?",
+    "ko": "선택한 세이브를 백업하시겠습니까?"
   },
   "main.no_titles": {
     "en": "No titles available.",
@@ -1569,7 +1699,8 @@
     "nl": "Geen titels beschikbaar.",
     "ja": "利用可能なタイトルがありません。",
     "zh": "没有可用的游戏",
-    "ru": "Нет доступных тайтлов."
+    "ru": "Нет доступных тайтлов.",
+    "ko": "표시할 타이틀이 없습니다."
   },
   "main.new_backup": {
     "en": "New backup",
@@ -1581,7 +1712,8 @@
     "nl": "Nieuwe back-up",
     "ja": "新規バックアップ",
     "zh": "新建备份",
-    "ru": "Новый бэкап"
+    "ru": "Новый бэкап",
+    "ko": "새 백업"
   },
   "savekind.empty.user": {
     "en": "No saves",
@@ -1593,7 +1725,8 @@
     "nl": "Geen saves",
     "ja": "セーブがありません",
     "zh": "无存档",
-    "ru": "Нет сохранений"
+    "ru": "Нет сохранений",
+    "ko": "세이브 데이터가 없습니다"
   },
   "savekind.empty.bcat": {
     "en": "No BCAT saves",
@@ -1605,7 +1738,8 @@
     "nl": "Geen BCAT-saves",
     "ja": "BCATセーブがありません",
     "zh": "无 BCAT 存档",
-    "ru": "Нет BCAT сохранений"
+    "ru": "Нет BCAT сохранений",
+    "ko": "BCAT 세이브가 없습니다"
   },
   "savekind.empty.device": {
     "en": "No Device saves",
@@ -1617,7 +1751,8 @@
     "nl": "Geen apparaatsaves",
     "ja": "デバイスセーブがありません",
     "zh": "无设备存档",
-    "ru": "Нет Device сохранений"
+    "ru": "Нет Device сохранений",
+    "ko": "기기 세이브가 없습니다"
   },
   "savekind.empty.system": {
     "en": "No System saves",
@@ -1629,7 +1764,8 @@
     "nl": "Geen systeemsaves",
     "ja": "システムセーブがありません",
     "zh": "无系统存档",
-    "ru": "Нет System сохранений"
+    "ru": "Нет System сохранений",
+    "ko": "시스템 세이브가 없습니다"
   },
   "sort.alpha": {
     "en": "A-Z",
@@ -1641,7 +1777,8 @@
     "nl": "A-Z",
     "ja": "A-Z",
     "zh": "A-Z",
-    "ru": "A-Z"
+    "ru": "A-Z",
+    "ko": "이름순"
   },
   "sort.last_played": {
     "en": "Last played",
@@ -1653,7 +1790,8 @@
     "nl": "Laatst gespeeld",
     "ja": "最終プレイ日時",
     "zh": "最近游玩",
-    "ru": "Дата запуска"
+    "ru": "Дата запуска",
+    "ko": "최근 플레이순"
   },
   "sort.most_backups": {
     "en": "Most backups",
@@ -1665,7 +1803,8 @@
     "nl": "Meeste back-ups",
     "ja": "バックアップ数の多い順",
     "zh": "备份数量最多",
-    "ru": "Количество бэкапов"
+    "ru": "Количество бэкапов",
+    "ko": "백업 많은순"
   },
   "sort.favorites_first": {
     "en": "Favorites first",
@@ -1677,7 +1816,8 @@
     "nl": "Favorieten eerst",
     "ja": "お気に入りを優先",
     "zh": "收藏优先",
-    "ru": "Сначала избранное"
+    "ru": "Сначала избранное",
+    "ko": "즐겨찾기 우선"
   },
   "transfer.send": {
     "en": "Send",
@@ -1689,7 +1829,8 @@
     "nl": "Verzenden",
     "ja": "送信",
     "zh": "发送",
-    "ru": "Отправить"
+    "ru": "Отправить",
+    "ko": "보내기"
   },
   "transfer.receive": {
     "en": "Receive",
@@ -1701,7 +1842,8 @@
     "nl": "Ontvangen",
     "ja": "受信",
     "zh": "接收",
-    "ru": "Получить"
+    "ru": "Получить",
+    "ko": "받기"
   },
   "transfer.unnamed": {
     "en": "(unnamed backup)",
@@ -1713,7 +1855,8 @@
     "nl": "(back-up zonder naam)",
     "ja": "(名称未設定のバックアップ)",
     "zh": "（未命名备份）",
-    "ru": "(безымянный бэкап)"
+    "ru": "(безымянный бэкап)",
+    "ko": "(이름 없는 백업)"
   },
   "transfer.file_received": {
     "en": "File received",
@@ -1725,7 +1868,8 @@
     "nl": "Bestand ontvangen",
     "ja": "ファイルを受信しました",
     "zh": "文件已接收",
-    "ru": "Файл получен"
+    "ru": "Файл получен",
+    "ko": "파일을 받았습니다"
   },
   "transfer.refresh_hint": {
     "en": "Press A (OK) to refresh now",
@@ -1737,7 +1881,8 @@
     "nl": "Druk op A (OK) om nu te vernieuwen",
     "ja": "Aボタンで今すぐ更新",
     "zh": "按 A 键立即刷新",
-    "ru": "Нажмите A (OK) для обновления списка"
+    "ru": "Нажмите A (OK) для обновления списка",
+    "ko": "A 버튼을 눌러 바로 새로고침"
   },
   "transfer.receiver_stopped": {
     "en": "Receiver stopped",
@@ -1749,7 +1894,8 @@
     "nl": "Ontvanger gestopt",
     "ja": "受信を停止しました",
     "zh": "接收已停止",
-    "ru": "Ресивер остановлен"
+    "ru": "Ресивер остановлен",
+    "ko": "수신이 중지되었습니다"
   },
   "transfer.downloading": {
     "en": "Downloading backup",
@@ -1761,7 +1907,8 @@
     "nl": "Back-up downloaden",
     "ja": "バックアップをダウンロード中",
     "zh": "正在下载备份",
-    "ru": "Загрузка бэкапа"
+    "ru": "Загрузка бэкапа",
+    "ko": "백업 다운로드 중"
   },
   "transfer.close_hint": {
     "en": "Press B to close",
@@ -1773,7 +1920,8 @@
     "nl": "Druk op B om te sluiten",
     "ja": "Bボタンで閉じる",
     "zh": "按 B 键关闭",
-    "ru": "Нажмите B для закрытия"
+    "ru": "Нажмите B для закрытия",
+    "ko": "B 버튼을 눌러 닫기"
   },
   "transfer.cancel_hint": {
     "en": "Hold B to cancel",
@@ -1785,7 +1933,8 @@
     "nl": "Houd B ingedrukt om te annuleren",
     "ja": "Bボタン長押しでキャンセル",
     "zh": "长按 B 键取消",
-    "ru": "Удерживайте B для отмены"
+    "ru": "Удерживайте B для отмены",
+    "ko": "B 버튼을 길게 눌러 취소"
   },
   "transfer.cancelling": {
     "en": "Cancelling...",
@@ -1797,7 +1946,8 @@
     "nl": "Annuleren...",
     "ja": "キャンセル中...",
     "zh": "正在取消...",
-    "ru": "Отмена..."
+    "ru": "Отмена...",
+    "ko": "취소하는 중..."
   },
   "transfer.cancelled": {
     "en": "Transfer cancelled.",
@@ -1809,7 +1959,8 @@
     "nl": "Overdracht geannuleerd.",
     "ja": "転送をキャンセルしました。",
     "zh": "传输已取消",
-    "ru": "Передача отменена."
+    "ru": "Передача отменена.",
+    "ko": "전송을 취소했습니다."
   },
   "transfer.completed": {
     "en": "Transfer completed.",
@@ -1821,7 +1972,8 @@
     "nl": "Overdracht voltooid.",
     "ja": "転送が完了しました。",
     "zh": "传输已完成",
-    "ru": "Передача выполнена."
+    "ru": "Передача выполнена.",
+    "ko": "전송을 완료했습니다."
   },
   "outcome.send_zip": {
     "en": "Failed to create backup package.",
@@ -1833,7 +1985,8 @@
     "nl": "Kon back-uppakket niet maken.",
     "ja": "バックアップパッケージの作成に失敗しました。",
     "zh": "无法创建备份包",
-    "ru": "Не удалось создать пакет бэкапа."
+    "ru": "Не удалось создать пакет бэкапа.",
+    "ko": "백업 패키지를 만들지 못했습니다."
   },
   "outcome.send_too_large": {
     "en": "Backup too large to send (over 4 GiB).",
@@ -1845,7 +1998,8 @@
     "nl": "Back-up te groot om te verzenden (meer dan 4 GiB).",
     "ja": "バックアップが大きすぎて送信できません (4 GiB超)。",
     "zh": "备份过大，无法发送（超过 4 GB）",
-    "ru": "Бэкап слишком большой для отправки (больше 4 ГиБ)."
+    "ru": "Бэкап слишком большой для отправки (больше 4 ГиБ).",
+    "ko": "백업이 너무 커서 보낼 수 없습니다 (4 GiB 초과)."
   },
   "outcome.send_socket": {
     "en": "Failed to open socket.",
@@ -1857,7 +2011,8 @@
     "nl": "Kon socket niet openen.",
     "ja": "ソケットを開けませんでした。",
     "zh": "无法建立网络连接",
-    "ru": "Не удалось открыть сокет."
+    "ru": "Не удалось открыть сокет.",
+    "ko": "소켓을 열지 못했습니다."
   },
   "outcome.send_resolve": {
     "en": "Invalid IP address.",
@@ -1869,7 +2024,8 @@
     "nl": "Ongeldig IP-adres.",
     "ja": "無効なIPアドレスです。",
     "zh": "IP 地址无效",
-    "ru": "Некорректный IP-адрес."
+    "ru": "Некорректный IP-адрес.",
+    "ko": "잘못된 IP 주소입니다."
   },
   "outcome.send_connect": {
     "en": "Failed to connect.",
@@ -1881,7 +2037,8 @@
     "nl": "Verbinden mislukt.",
     "ja": "接続に失敗しました。",
     "zh": "连接失败",
-    "ru": "Не удалось подключиться."
+    "ru": "Не удалось подключиться.",
+    "ko": "연결하지 못했습니다."
   },
   "outcome.send_no_response": {
     "en": "Receiver returned no response.",
@@ -1893,7 +2050,8 @@
     "nl": "Ontvanger gaf geen reactie.",
     "ja": "受信側からの応答がありません。",
     "zh": "接收端无响应",
-    "ru": "Нет ответа от ресивера."
+    "ru": "Нет ответа от ресивера.",
+    "ko": "받는 쪽에서 응답이 없습니다."
   },
   "outcome.send_receiver_error": {
     "en": "Receiver error: {0}",
@@ -1905,7 +2063,8 @@
     "nl": "Ontvangerfout: {0}",
     "ja": "受信側エラー: {0}",
     "zh": "接收端错误：{0}",
-    "ru": "Ошибка ресивера: {0}"
+    "ru": "Ошибка ресивера: {0}",
+    "ko": "받는 쪽 오류: {0}"
   },
   "outcome.send_failed": {
     "en": "Transfer failed.",
@@ -1917,7 +2076,8 @@
     "nl": "Overdracht mislukt.",
     "ja": "転送に失敗しました。",
     "zh": "传输失败",
-    "ru": "Передача не удалась."
+    "ru": "Передача не удалась.",
+    "ko": "전송에 실패했습니다."
   },
   "outcome.send_interrupted": {
     "en": "Connection interrupted. The receiver\nmay have cancelled the transfer.",
@@ -1929,7 +2089,8 @@
     "nl": "Verbinding onderbroken. De ontvanger\nheeft de overdracht mogelijk geannuleerd.",
     "ja": "接続が中断されました。受信側が\n転送をキャンセルした可能性があります。",
     "zh": "连接已中断。接收端可能已取消传输",
-    "ru": "Соединение прервано. Ресивер\nмог отменить передачу."
+    "ru": "Соединение прервано. Ресивер\nмог отменить передачу.",
+    "ko": "연결이 끊어졌습니다. 받는 쪽에서\n전송을 취소했을 수 있습니다."
   },
   "main.transferring": {
     "en": "Transferring backup",
@@ -1941,7 +2102,8 @@
     "nl": "Back-up overdragen",
     "ja": "バックアップを転送中",
     "zh": "正在传输备份",
-    "ru": "Передача бэкапа"
+    "ru": "Передача бэкапа",
+    "ko": "백업 전송"
   },
   "main.backup_empty": {
     "en": "Selected backup is empty.",
@@ -1953,7 +2115,8 @@
     "nl": "Geselecteerde back-up is leeg.",
     "ja": "選択したバックアップは空です。",
     "zh": "所选备份为空",
-    "ru": "Выбранный бэкап пуст."
+    "ru": "Выбранный бэкап пуст.",
+    "ko": "선택한 백업이 비어 있습니다."
   },
   "main.receiver_failed": {
     "en": "Failed to start receiver.",
@@ -1965,7 +2128,8 @@
     "nl": "Kon ontvanger niet starten.",
     "ja": "受信の開始に失敗しました。",
     "zh": "无法启动接收端",
-    "ru": "Не удалось запустить ресивер."
+    "ru": "Не удалось запустить ресивер.",
+    "ko": "수신을 시작하지 못했습니다."
   },
   "main.invalid_ip_port": {
     "en": "Invalid IP:PORT.",
@@ -1977,7 +2141,8 @@
     "nl": "Ongeldig IP:POORT.",
     "ja": "無効なIP:PORTです。",
     "zh": "IP:端口 无效",
-    "ru": "Некорректный IP:PORT."
+    "ru": "Некорректный IP:PORT.",
+    "ko": "IP:포트 형식이 잘못되었습니다."
   },
   "main.pin_invalid": {
     "en": "PIN must be 4 digits.",
@@ -1989,7 +2154,8 @@
     "nl": "PIN moet 4 cijfers hebben.",
     "ja": "PINは4桁で入力してください。",
     "zh": "PIN 必须为 4 位数字",
-    "ru": "PIN-код должен состоять из 4 цифр."
+    "ru": "PIN-код должен состоять из 4 цифр.",
+    "ko": "PIN은 4자리 숫자여야 합니다."
   },
   "settings.conn.transfer": {
     "en": "Wi-Fi transfer",
@@ -2001,7 +2167,8 @@
     "nl": "Wifi-overdracht",
     "ja": "Wi-Fi転送",
     "zh": "Wi-Fi 传输",
-    "ru": "Передача по Wi-Fi"
+    "ru": "Передача по Wi-Fi",
+    "ko": "Wi-Fi 전송"
   },
   "settings.conn.transfer.sub": {
     "en": "Send / receive backups over network",
@@ -2013,7 +2180,8 @@
     "nl": "Back-ups verzenden/ontvangen via het netwerk",
     "ja": "ネットワーク経由でバックアップを送受信",
     "zh": "通过网络发送/接收备份",
-    "ru": "Отправить / получить бэкапы через сеть"
+    "ru": "Отправить / получить бэкапы через сеть",
+    "ko": "네트워크로 백업을 보내고 받습니다"
   },
   "main.scripts": {
     "en": "Scripts",
@@ -2025,7 +2193,8 @@
     "nl": "Scripts",
     "ja": "スクリプト",
     "zh": "脚本",
-    "ru": "Скрипты"
+    "ru": "Скрипты",
+    "ko": "스크립트"
   },
   "menu.title": {
     "en": "Menu",
@@ -2037,7 +2206,8 @@
     "nl": "Menu",
     "ja": "メニュー",
     "zh": "菜单",
-    "ru": "Меню"
+    "ru": "Меню",
+    "ko": "메뉴"
   },
   "scripts.pick_prompt": {
     "en": "Run a script",
@@ -2049,7 +2219,8 @@
     "nl": "Een script uitvoeren",
     "ja": "スクリプトを実行",
     "zh": "运行一个脚本",
-    "ru": "Запустить скрипт"
+    "ru": "Запустить скрипт",
+    "ko": "스크립트 실행"
   },
   "scripts.empty": {
     "en": "No scripts found in /switch/Checkpoint/scripts",
@@ -2061,7 +2232,8 @@
     "nl": "Geen scripts gevonden in /switch/Checkpoint/scripts",
     "ja": "/switch/Checkpoint/scripts にスクリプトがありません",
     "zh": "在 /switch/Checkpoint/scripts 目录下没有找到脚本",
-    "ru": "Скрипты не обнаружены в /switch/Checkpoint/scripts"
+    "ru": "Скрипты не обнаружены в /switch/Checkpoint/scripts",
+    "ko": "/switch/Checkpoint/scripts 폴더에 스크립트가 없습니다"
   },
   "scripts.universal_tag": {
     "en": "universal",
@@ -2073,7 +2245,8 @@
     "nl": "universeel",
     "ja": "共通",
     "zh": "通用",
-    "ru": "универсальный"
+    "ru": "универсальный",
+    "ko": "공용"
   },
   "scripts.overridden_tag": {
     "en": "override",
@@ -2085,7 +2258,8 @@
     "nl": "vervangen",
     "ja": "上書き",
     "zh": "覆盖",
-    "ru": "перезаписывающий"
+    "ru": "перезаписывающий",
+    "ko": "재정의"
   },
   "scripts.confirm_run": {
     "en": "Run \"{0}\"?\nScripts can modify saves and SD card contents.",
@@ -2097,7 +2271,8 @@
     "nl": "\"{0}\" uitvoeren?\nScripts kunnen saves en de inhoud van de SD-kaart wijzigen.",
     "ja": "\"{0}\"を実行しますか？\nスクリプトはセーブデータやSDカードの内容を変更できます。",
     "zh": "要运行\"{0}\"吗？\n脚本可能会修改存档和SD卡中的内容",
-    "ru": "Запустить \"{0}\"?\nСкрипты могут модифицировать сохранения и данные на SD-карте."
+    "ru": "Запустить \"{0}\"?\nСкрипты могут модифицировать сохранения и данные на SD-карте.",
+    "ko": "\"{0}\" 스크립트를 실행하시겠습니까?\n스크립트는 세이브 데이터와 SD 카드의 내용을 변경할 수 있습니다."
   },
   "scripts.running": {
     "en": "Running {0}…",
@@ -2109,7 +2284,8 @@
     "nl": "{0} wordt uitgevoerd…",
     "ja": "{0}を実行中…",
     "zh": "{0}运行中",
-    "ru": "Запущен {0}…"
+    "ru": "Запущен {0}…",
+    "ko": "{0} 실행 중…"
   },
   "scripts.success": {
     "en": "\"{0}\" completed.",
@@ -2121,7 +2297,8 @@
     "nl": "\"{0}\" voltooid.",
     "ja": "「{0}」が完了しました。",
     "zh": "\"{0}\"执行完成",
-    "ru": "\"{0}\" выполнен."
+    "ru": "\"{0}\" выполнен.",
+    "ko": "\"{0}\" 실행이 완료되었습니다."
   },
   "scripts.failed": {
     "en": "\"{0}\" failed.",
@@ -2133,7 +2310,8 @@
     "nl": "\"{0}\" mislukt.",
     "ja": "「{0}」が失敗しました。",
     "zh": "\"{0}\"执行失败",
-    "ru": "Не удалось выполнить \"{0}\"."
+    "ru": "Не удалось выполнить \"{0}\".",
+    "ko": "\"{0}\" 실행에 실패했습니다."
   },
   "scripts.aborted": {
     "en": "\"{0}\" aborted.",
@@ -2145,7 +2323,8 @@
     "nl": "\"{0}\" afgebroken.",
     "ja": "「{0}」を中止しました。",
     "zh": "\"{0}\"执行已中止",
-    "ru": "\"{0}\" отменен."
+    "ru": "\"{0}\" отменен.",
+    "ko": "\"{0}\" 실행을 중단했습니다."
   },
   "scripts.start_failed": {
     "en": "Could not start the script thread.",
@@ -2157,7 +2336,8 @@
     "nl": "De scriptthread kon niet worden gestart.",
     "ja": "スクリプトスレッドを開始できませんでした。",
     "zh": "脚本线程启动失败",
-    "ru": "Не удалось запустить поток скрипта."
+    "ru": "Не удалось запустить поток скрипта.",
+    "ko": "스크립트 스레드를 시작하지 못했습니다."
   },
   "scripts.no_items": {
     "en": "Nothing to pick",
@@ -2169,7 +2349,8 @@
     "nl": "Niets om te kiezen",
     "ja": "選択できる項目がありません",
     "zh": "没有可选择的项目",
-    "ru": "Нечего выбрать"
+    "ru": "Нечего выбрать",
+    "ko": "선택할 항목이 없습니다"
   },
   "scripts.toggle": {
     "en": "Toggle",
@@ -2181,7 +2362,8 @@
     "nl": "Wisselen",
     "ja": "切り替え",
     "zh": "切换",
-    "ru": "Переключить"
+    "ru": "Переключить",
+    "ko": "선택/해제"
   },
   "scripts.log_title": {
     "en": "Script log",
@@ -2193,7 +2375,8 @@
     "nl": "Scriptlogboek",
     "ja": "スクリプトログ",
     "zh": "脚本日志",
-    "ru": "Лог скрипта"
+    "ru": "Лог скрипта",
+    "ko": "스크립트 로그"
   },
   "scripts.scroll_logs": {
     "en": "Scroll log",
@@ -2205,7 +2388,8 @@
     "nl": "Log scrollen",
     "ja": "ログをスクロール",
     "zh": "滚动日志",
-    "ru": "Прокрутка лога"
+    "ru": "Прокрутка лога",
+    "ko": "로그 스크롤"
   },
   "scripts.view_log": {
     "en": "View log",
@@ -2217,7 +2401,8 @@
     "nl": "Log bekijken",
     "ja": "ログを見る",
     "zh": "查看日志",
-    "ru": "Просмотреть лог"
+    "ru": "Просмотреть лог",
+    "ko": "로그 보기"
   },
   "scripts.back_to_dialog": {
     "en": "Back to dialog",
@@ -2229,7 +2414,8 @@
     "nl": "Terug naar dialoog",
     "ja": "ダイアログに戻る",
     "zh": "返回对话框",
-    "ru": "Вернуться к диалогу"
+    "ru": "Вернуться к диалогу",
+    "ko": "대화 상자로 돌아가기"
   },
   "scripts.close": {
     "en": "Close",
@@ -2241,7 +2427,8 @@
     "nl": "Sluiten",
     "ja": "閉じる",
     "zh": "关闭",
-    "ru": "Закрыть"
+    "ru": "Закрыть",
+    "ko": "닫기"
   },
   "scripts.waiting": {
     "en": "Waiting for your answer…",
@@ -2253,7 +2440,8 @@
     "nl": "Wacht op je antwoord…",
     "ja": "入力を待っています…",
     "zh": "等待你的回答…",
-    "ru": "Ожидание вашего ответа…"
+    "ru": "Ожидание вашего ответа…",
+    "ko": "응답을 기다리는 중…"
   },
   "scripts.working": {
     "en": "Working…",
@@ -2265,7 +2453,8 @@
     "nl": "Bezig…",
     "ja": "処理中…",
     "zh": "处理中…",
-    "ru": "Выполняется…"
+    "ru": "Выполняется…",
+    "ko": "처리 중…"
   },
   "scripts.log_empty": {
     "en": "The script has not printed anything yet.",
@@ -2277,7 +2466,8 @@
     "nl": "Het script heeft nog niets afgedrukt.",
     "ja": "スクリプトはまだ何も出力していません。",
     "zh": "脚本尚未输出任何内容。",
-    "ru": "Скрипт еще ничего не вывел."
+    "ru": "Скрипт еще ничего не вывел.",
+    "ko": "스크립트가 아직 아무것도 출력하지 않았습니다."
   },
   "scripts.exit_code": {
     "en": "exit {0}",
@@ -2289,6 +2479,7 @@
     "nl": "afsluitcode {0}",
     "ja": "終了コード {0}",
     "zh": "退出 {0}",
-    "ru": "выход {0}"
+    "ru": "выход {0}",
+    "ko": "종료 코드 {0}"
   }
 }
