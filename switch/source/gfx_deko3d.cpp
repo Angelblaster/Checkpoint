@@ -235,6 +235,7 @@ namespace {
     struct FontInstance {
         int px       = 0; // scaledFontPx(requested size)
         int fcHeight = 0; // FC line height: ceil((ascent - descent + 1) * 1.2)
+        int ascent   = 0; // primary face's ascent: the baseline every glyph in the line sits on
         std::unordered_map<u32, GlyphData> glyphs;
     };
 
@@ -1190,7 +1191,10 @@ static const GlyphData* getGlyph(FontFamily family, FontInstance& inst, u32 cp)
 
     FT_GlyphSlot slot         = face->glyph;
     const FT_Glyph_Metrics& m = slot->metrics;
-    const int ascent          = ftCeil(FT_MulFix(face->ascender, face->size->metrics.y_scale));
+    // Place every glyph on the primary face's baseline. A fallback face (Hangul
+    // in a Space Mono run) has its own ascender; using it would float those
+    // glyphs above or below the rest of the line.
+    const int ascent = inst.ascent > 0 ? inst.ascent : ftCeil(FT_MulFix(face->ascender, face->size->metrics.y_scale));
     const int minx            = ftFloor(m.horiBearingX);
     const int maxx            = ftCeil(m.horiBearingX + m.width);
     const int advance         = ftCeil(m.horiAdvance);
@@ -1243,6 +1247,7 @@ static FontInstance& instanceFor(FontFamily& family, int size)
         const int ascent  = ftCeil(FT_MulFix(primary->ascender, yScale));
         const int descent = ftCeil(FT_MulFix(primary->descender, yScale));
         ttfHeight         = ascent - descent + 1; // TTF_FontHeight
+        inst.ascent       = ascent;
     }
     inst.fcHeight = (int)std::ceil(ttfHeight * 1.2); // FC's inflated line height
     return map.emplace(size, std::move(inst)).first->second;
