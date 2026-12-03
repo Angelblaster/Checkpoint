@@ -71,11 +71,11 @@ struct JSON* loadDatabase()
     free(data);
     if (!json_is_valid(root) || !json_is_object(root)) {
         json_delete(root);
-        script_log("cheats.json is not a valid cheat database");
+        script_log("cheats.json이 올바른 치트 데이터베이스가 아님");
         return NULL;
     }
     char line[64];
-    sprintf(line, "database loaded: %d title(s)", json_array_size(root));
+    sprintf(line, "데이터베이스 불러옴: 타이틀 %d개", json_array_size(root));
     script_log(line);
     return root;
 }
@@ -86,7 +86,7 @@ struct JSON* loadDatabase()
  * half-finished write never clobbers the database. Returns 1 on success. */
 int downloadDatabase()
 {
-    gui_status("Downloading cheats from Sharkive...");
+    gui_status("Sharkive에서 치트를 다운로드하는 중...");
     char line[128];
     sprintf(line, "GET %s", SHARKIVE_URL);
     script_log(line);
@@ -100,10 +100,10 @@ int downloadDatabase()
     if (status != 200 || body == NULL || size == 0) {
         char msg[192];
         if (status < 0) {
-            sprintf(msg, "Download failed (network error %d).\nCheck your Wi-Fi connection and try again.", status);
+            sprintf(msg, "다운로드에 실패했습니다 (네트워크 오류 %d).\nWi-Fi 연결을 확인한 뒤 다시 시도하십시오.", status);
         }
         else {
-            sprintf(msg, "Download failed (server returned HTTP %d).\nPlease try again later.", status);
+            sprintf(msg, "다운로드에 실패했습니다 (서버 응답 HTTP %d).\n잠시 후 다시 시도하십시오.", status);
         }
         if (body != NULL) {
             free(body);
@@ -113,23 +113,23 @@ int downloadDatabase()
         return 0;
     }
 
-    gui_status("Checking the download...");
+    gui_status("받은 파일을 확인하는 중...");
     struct JSON* check = json_new();
     json_parse(check, body);
     int valid = json_is_valid(check) && json_is_object(check);
     json_delete(check);
     if (!valid) {
         free(body);
-        script_log("the download is not a cheat database; kept the old one");
-        gui_message("The downloaded file is not a valid cheat database.\nYour existing database was kept.");
+        script_log("받은 파일이 치트 데이터베이스가 아니어서 기존 파일을 유지함");
+        gui_message("받은 파일이 올바른 치트 데이터베이스가 아닙니다.\n기존 데이터베이스를 그대로 유지했습니다.");
         return 0;
     }
 
-    gui_status("Saving to the SD card...");
+    gui_status("SD 카드에 저장하는 중...");
     FILE* f = fopen(CHEATS_TMP, "wb");
     if (f == NULL) {
         free(body);
-        gui_message("Could not write to the SD card.");
+        gui_message("SD 카드에 쓸 수 없습니다.");
         return 0;
     }
     int wrote = fwrite(body, 1, size, f);
@@ -137,18 +137,18 @@ int downloadDatabase()
     free(body);
     if (wrote != size) {
         remove(CHEATS_TMP);
-        script_log("short write to the SD card");
-        gui_message("Write failed (SD card full?).\nYour existing database was kept.");
+        script_log("SD 카드에 일부만 기록됨");
+        gui_message("쓰기에 실패했습니다 (SD 카드 용량 부족?).\n기존 데이터베이스를 그대로 유지했습니다.");
         return 0;
     }
 
     remove(CHEATS_JSON);
     if (rename(CHEATS_TMP, CHEATS_JSON) != 0) {
         remove(CHEATS_TMP);
-        gui_message("Could not replace the existing database file.");
+        gui_message("기존 데이터베이스 파일을 교체할 수 없습니다.");
         return 0;
     }
-    sprintf(line, "database updated (%d KB written)", wrote / 1024);
+    sprintf(line, "데이터베이스 업데이트 완료 (%d KB 기록)", wrote / 1024);
     script_log(line);
     return 1;
 }
@@ -191,20 +191,20 @@ void preselectFromExisting(char* outPath, char** names, int count, int* selected
  * the file is removed so Atmosphere stops loading stale cheats for that game. */
 void writeCheatFile(char* outDir, char* outPath, struct JSON* titleCheats, char** cheatNames, int* selected, int count)
 {
-    gui_status("Writing cheats...");
+    gui_status("치트를 기록하는 중...");
     char line[224];
-    sprintf(line, "writing %s", outPath);
+    sprintf(line, "기록 중: %s", outPath);
     script_log(line);
 
     if (sd_mkdirs(outDir) != 0) {
-        script_log("could not create the cheats folder");
-        gui_message("Could not create the cheats folder under /atmosphere/contents.");
+        script_log("치트 폴더를 만들 수 없음");
+        gui_message("/atmosphere/contents 아래에 치트 폴더를 만들 수 없습니다.");
         return;
     }
     FILE* f = fopen(outPath, "w");
     if (f == NULL) {
-        script_log("could not open the cheat file for writing");
-        gui_message("Could not open the cheat file for writing.");
+        script_log("치트 파일을 쓰기용으로 열 수 없음");
+        gui_message("치트 파일을 쓰기용으로 열 수 없습니다.");
         return;
     }
     int written = 0;
@@ -232,22 +232,22 @@ void writeCheatFile(char* outDir, char* outPath, struct JSON* titleCheats, char*
 
     if (written == 0) {
         remove(outPath);
-        script_log("nothing selected; cheat file removed");
-        gui_message("All cheats disabled for this game.");
+        script_log("선택한 치트가 없어 치트 파일을 삭제함");
+        gui_message("이 게임의 치트를 모두 껐습니다.");
         return;
     }
-    sprintf(line, "%d of %d cheat(s) written", written, count);
+    sprintf(line, "치트 %d/%d개 기록함", written, count);
     script_log(line);
 
     char msg[224];
-    sprintf(msg, "%d cheat(s) saved.", written);
+    sprintf(msg, "치트 %d개를 저장했습니다.", written);
     gui_message(msg);
 }
 
 /* One pass of the apply flow: pick a game, resolve the build id, tick cheats. */
 void applyCheats(struct JSON* root)
 {
-    gui_status("Matching installed games...");
+    gui_status("설치된 게임과 대조하는 중...");
     int total    = titles_count();
     char** ids   = malloc(sizeof(char*) * total);
     char** names = malloc(sizeof(char*) * total);
@@ -292,17 +292,17 @@ void applyCheats(struct JSON* root)
     }
 
     char line[320];
-    sprintf(line, "%d of %d installed title(s) have cheats", n, total);
+    sprintf(line, "치트가 있는 타이틀 %d개 (설치된 타이틀 %d개 중)", n, total);
     script_log(line);
 
     if (n == 0) {
-        gui_message("None of your installed games have cheats in the database.");
+        gui_message("설치된 게임 중 데이터베이스에 치트가 있는 게임이 없습니다.");
         free(ids);
         free(names);
         return;
     }
 
-    int pick = gui_pick_one("Select a game", names, n);
+    int pick = gui_pick_one("게임 선택", names, n);
     if (pick >= 0) {
         sprintf(line, "> %s [%s]", names[pick], ids[pick]);
         script_log(line);
@@ -310,7 +310,7 @@ void applyCheats(struct JSON* root)
         struct JSON* titleEntry = json_object_element(root, id);
         int entryCount          = json_array_size(titleEntry);
         if (entryCount == 0) {
-            gui_message("This game has no cheats in the database.");
+            gui_message("데이터베이스에 이 게임의 치트가 없습니다.");
         }
         else {
             /* resolve the build id level. sharkive switch DB nests
@@ -331,7 +331,7 @@ void applyCheats(struct JSON* root)
                     for (q = 0; q < entryCount; q++) {
                         buildIds[q] = json_object_key(titleEntry, q);
                     }
-                    b = gui_pick_one("Select the build id (must match your game version)", buildIds, entryCount);
+                    b = gui_pick_one("빌드 ID 선택 (게임 버전과 일치해야 함)", buildIds, entryCount);
                     for (q = 0; q < entryCount; q++) {
                         free(buildIds[q]);
                     }
@@ -345,15 +345,15 @@ void applyCheats(struct JSON* root)
                     sprintf(buildId, "%s", key);
                     titleCheats = json_object_element(titleEntry, key);
                     free(key);
-                    sprintf(line, "  build id %s (%d in the database)", buildId, entryCount);
+                    sprintf(line, "  빌드 ID %s (데이터베이스에 %d개)", buildId, entryCount);
                     script_log(line);
                 }
             }
             else {
                 buildId[0] = '\0';
-                gui_keyboard(buildId, "Build id (16 hex chars)", 33);
+                gui_keyboard(buildId, "빌드 ID (16자리 16진수)", 33);
                 if (strlen(buildId) == 0) {
-                    gui_message("A build id is required: Atmosphere matches the cheat file name against the running game.");
+                    gui_message("빌드 ID가 필요합니다. Atmosphere는 치트 파일 이름을 실행 중인 게임과 대조합니다.");
                     ok = 0;
                 }
                 titleCheats = titleEntry;
@@ -362,7 +362,7 @@ void applyCheats(struct JSON* root)
             if (ok) {
                 int count = json_array_size(titleCheats);
                 if (count == 0) {
-                    gui_message("This build has no cheats in the database.");
+                    gui_message("데이터베이스에 이 빌드의 치트가 없습니다.");
                 }
                 else {
                     char** cheatNames = malloc(sizeof(char*) * count);
@@ -377,7 +377,7 @@ void applyCheats(struct JSON* root)
                     sprintf(outDir, "sdmc:/atmosphere/contents/%s/cheats", id);
                     sprintf(outPath, "%s/%s.txt", outDir, buildId);
                     preselectFromExisting(outPath, cheatNames, count, selected);
-                    if (gui_pick_many("Select cheats (already-enabled ones are checked)", cheatNames, count, selected) == 1) {
+                    if (gui_pick_many("치트 선택 (이미 켜진 치트는 체크되어 있음)", cheatNames, count, selected) == 1) {
                         writeCheatFile(outDir, outPath, titleCheats, cheatNames, selected, count);
                     }
                     for (k = 0; k < count; k++) {
@@ -403,7 +403,7 @@ int main(int argc, char** argv)
 {
     struct JSON* root = loadDatabase();
     if (root == NULL) {
-        if (gui_confirm("No cheat database found.\nDownload the latest cheats from Sharkive now?\n(about 1 MB, Wi-Fi required)") == 0) {
+        if (gui_confirm("치트 데이터베이스가 없습니다.\n지금 Sharkive에서 최신 치트를 다운로드하시겠습니까?\n(약 1 MB, Wi-Fi 필요)") == 0) {
             return 0;
         }
         if (!downloadDatabase()) {
@@ -411,17 +411,17 @@ int main(int argc, char** argv)
         }
         root = loadDatabase();
         if (root == NULL) {
-            gui_message("The database was downloaded but could not be read.");
+            gui_message("데이터베이스를 다운로드했지만 읽을 수 없습니다.");
             return 1;
         }
     }
 
     while (1) {
         char* menu[3];
-        menu[0]     = "Apply cheats to a game";
-        menu[1]     = "Update the cheat database";
-        menu[2]     = "Exit";
-        int choice = gui_pick_one("Sharkive cheats", menu, 3);
+        menu[0]     = "게임에 치트 적용";
+        menu[1]     = "치트 데이터베이스 업데이트";
+        menu[2]     = "종료";
+        int choice = gui_pick_one("Sharkive 치트", menu, 3);
 
         if (choice < 0 || choice == 2) {
             json_delete(root);
@@ -432,10 +432,10 @@ int main(int argc, char** argv)
                 json_delete(root);
                 root = loadDatabase();
                 if (root == NULL) {
-                    gui_message("The update was saved but the database could not be reloaded.");
+                    gui_message("업데이트는 저장했지만 데이터베이스를 다시 불러올 수 없습니다.");
                     return 1;
                 }
-                gui_message("Cheat database updated to the latest Sharkive release.");
+                gui_message("치트 데이터베이스를 최신 Sharkive 릴리스로 업데이트했습니다.");
             }
             continue;
         }
