@@ -112,7 +112,7 @@ Configuration::Configuration(void)
             updateJson     = true;
         }
         if (!(mJson.contains("language") && mJson["language"].is_string())) {
-            mJson["language"] = "en";
+            mJson["language"] = "ko"; // Korean build: configs from before the language option start in Korean
             updateJson        = true;
         }
         if (!(mJson.contains("last-transfer-address") && mJson["last-transfer-address"].is_string())) {
@@ -292,7 +292,7 @@ void Configuration::parse(void)
     mAutoUpdate    = mJson.value("auto-update", true);
 
     mTheme               = mJson.value("theme", "dark");
-    mLanguage            = mJson.value("language", "en");
+    mLanguage            = mJson.value("language", "ko");
     mLastTransferAddress = mJson.value("last-transfer-address", std::string());
     mDefaultReceivePin   = mJson.value("default-receive-pin", std::string());
     mServerPort          = mJson.value("server-port", TransferProto::kDefaultServerPort);

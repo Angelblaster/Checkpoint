@@ -113,7 +113,8 @@ public:
     std::string theme(void);
     void setTheme(const std::string& theme);
 
-    // "en" (default) or "it". Selects the UI language; see i18n::setLanguage.
+    // UI language code, "ko" by default in this Korean build (see
+    // romfs:/config.json); any code i18n::setLanguage accepts.
     std::string language(void);
     void setLanguage(const std::string& language);
 
