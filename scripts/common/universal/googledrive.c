@@ -119,9 +119,9 @@ void init_paths(void)
         strcpy(g_platform, "3ds");
     }
     char line[PATHN + 64];
-    sprintf(line, "google drive sync (%s)", g_platform);
+    sprintf(line, "Google Drive 동기화 (%s)", g_platform);
     script_log(line);
-    sprintf(line, "config: %s", g_cfg_dir);
+    sprintf(line, "설정 폴더: %s", g_cfg_dir);
     script_log(line);
     free(root);
 }
@@ -382,22 +382,22 @@ struct JSON* post_form(char* url, char* form)
 void seal_error_text(int rc, char* dst)
 {
     if (rc == -5) {
-        strcpy(dst, "Wrong passphrase, or this vault was\nsealed on a different console.");
+        strcpy(dst, "암호가 틀렸거나, 다른 본체에서\n만든 보관 파일입니다.");
     }
     else if (rc == -4) {
-        strcpy(dst, "This console would not give up a key\nand the vault has no passphrase.");
+        strcpy(dst, "본체에서 키를 받지 못했고\n보관 파일에 암호도 없습니다.");
     }
     else if (rc == -2) {
-        strcpy(dst, "This vault was written by a newer\nversion of Checkpoint.");
+        strcpy(dst, "더 새로운 버전의 Checkpoint로\n만든 보관 파일입니다.");
     }
     else if (rc == -3) {
-        strcpy(dst, "Out of memory.");
+        strcpy(dst, "메모리가 부족합니다.");
     }
     else if (rc == -6) {
-        strcpy(dst, "This console would not produce the\nrandom bytes needed to seal a vault.");
+        strcpy(dst, "보관 파일 봉인에 필요한 난수를\n본체에서 만들지 못했습니다.");
     }
     else {
-        sprintf(dst, "The vault could not be read (%d).", rc);
+        sprintf(dst, "보관 파일을 읽을 수 없습니다 (%d).", rc);
     }
 }
 
@@ -415,19 +415,19 @@ int vault_write(void)
     ok     = ok && json_append(json, "\",\"refresh_token\":\"", g_rtoken, VAULTN);
     ok     = ok && json_append(json, "\"}", "", VAULTN);
     if (!ok) {
-        script_log("the credentials do not fit the vault document buffer");
-        gui_message("The credentials are too long to store.\nThis is a bug — please report it.");
+        script_log("인증 정보가 보관 파일 버퍼에 들어가지 않음");
+        gui_message("인증 정보가 너무 길어서 저장할 수 없습니다.\n버그이니 제보해 주십시오.");
         return 0;
     }
 
     char* blob = NULL;
     int bn     = 0;
-    gui_status("Sealing the credentials...");
+    gui_status("인증 정보를 암호화하는 중...");
     int rc = device_seal(json, strlen(json), g_pass, &blob, &bn);
     if (rc != 0) {
         char msg[160];
         seal_error_text(rc, msg);
-        script_log("device_seal failed");
+        script_log("device_seal 실패");
         gui_message(msg);
         return 0;
     }
@@ -436,23 +436,23 @@ int vault_write(void)
     FILE* f = fopen(g_vault_path, "wb");
     if (f == NULL) {
         free(blob);
-        script_log("could not open gdrive.vault for writing");
-        gui_message("Could not write config/gdrive.vault.");
+        script_log("gdrive.vault를 쓰기용으로 열 수 없음");
+        gui_message("config/gdrive.vault를 쓸 수 없습니다.");
         return 0;
     }
     int wrote = fwrite(blob, 1, bn, f);
     fclose(f);
     free(blob);
     if (wrote != bn) {
-        script_log("gdrive.vault was written short");
-        gui_message("config/gdrive.vault was written short.\nThe SD card may be full.");
+        script_log("gdrive.vault가 일부만 기록됨");
+        gui_message("config/gdrive.vault가 일부만 기록되었습니다.\nSD 카드 용량이 부족할 수 있습니다.");
         return 0;
     }
     if (g_pass[0] != '\0') {
-        script_log("vault sealed (console key + passphrase)");
+        script_log("보관 파일 봉인 완료 (본체 키 + 암호)");
     }
     else {
-        script_log("vault sealed (console key)");
+        script_log("보관 파일 봉인 완료 (본체 키)");
     }
     return 1;
 }
@@ -474,8 +474,8 @@ int vault_read(void)
     int needs = seal_needs_passphrase(raw, n);
     if (needs < 0) {
         free(raw);
-        script_log("gdrive.vault is not a sealed file");
-        gui_message("config/gdrive.vault is damaged.\nDelete it to sign in from scratch.");
+        script_log("gdrive.vault가 봉인된 파일이 아님");
+        gui_message("config/gdrive.vault가 손상되었습니다.\n삭제한 뒤 처음부터 다시 로그인하십시오.");
         return -1;
     }
 
@@ -489,15 +489,15 @@ int vault_read(void)
     while (tries < 3) {
         g_pass[0] = '\0';
         if (needs == 1) {
-            gui_keyboard(g_pass, "Google Drive passphrase", PASSN);
+            gui_keyboard(g_pass, "Google Drive 암호", PASSN);
             if (g_pass[0] == '\0') {
                 free(raw);
-                script_log("cancelled at the passphrase prompt");
+                script_log("암호 입력에서 취소함");
                 return -1;
             }
         }
 
-        gui_status("Opening the credential vault...");
+        gui_status("인증 정보 보관 파일을 여는 중...");
         rc = device_unseal(raw, n, g_pass, &json, &jn);
         if (rc == 0) {
             break;
@@ -508,13 +508,13 @@ int vault_read(void)
         if (rc != -5 || needs != 1 || tries == 3) {
             break;
         }
-        gui_message("That passphrase did not open the vault.\nTry again.");
+        gui_message("그 암호로는 보관 파일을 열 수 없습니다.\n다시 입력하십시오.");
     }
     free(raw);
     if (rc != 0) {
         char msg[160];
         seal_error_text(rc, msg);
-        script_log("device_unseal failed");
+        script_log("device_unseal 실패");
         gui_message(msg);
         return -1;
     }
@@ -528,11 +528,11 @@ int vault_read(void)
     json_delete(v);
 
     if (g_id[0] == '\0') {
-        script_log("the vault opened but carries no client_id");
-        gui_message("The vault opened but has no client id.\nDelete config/gdrive.vault to sign in\nfrom scratch.");
+        script_log("보관 파일을 열었지만 client_id가 없음");
+        gui_message("보관 파일을 열었지만 클라이언트 ID가 없습니다.\nconfig/gdrive.vault를 삭제한 뒤\n처음부터 다시 로그인하십시오.");
         return -1;
     }
-    script_log("vault opened");
+    script_log("보관 파일 열림");
     return 1;
 }
 
@@ -546,8 +546,8 @@ int import_client_secret(void)
 
     char* raw = slurp(g_secret_path);
     if (raw == NULL) {
-        script_log("no client_secret.json — see the setup guide");
-        gui_message("Missing config/client_secret.json.\nCreate a Google OAuth client of type\n\"TVs and Limited Input devices\" and copy its\nJSON to config/client_secret.json under the\nCheckpoint folder.");
+        script_log("client_secret.json 없음 — 설정 가이드를 참고하십시오");
+        gui_message("config/client_secret.json이 없습니다.\n유형이 \"TV 및 입력이 제한된 기기\"\n(TVs and Limited Input devices)인 Google OAuth\n클라이언트를 만든 뒤, 그 JSON 파일을 Checkpoint\n폴더 아래 config/client_secret.json으로 복사하십시오.");
         return 0;
     }
     struct JSON* root = json_new();
@@ -555,8 +555,8 @@ int import_client_secret(void)
     free(raw);
     if (!json_is_valid(root) || !json_is_object(root)) {
         json_delete(root);
-        script_log("client_secret.json is not valid JSON");
-        gui_message("client_secret.json is not valid JSON.");
+        script_log("client_secret.json이 올바른 JSON이 아님");
+        gui_message("client_secret.json이 올바른 JSON 파일이 아닙니다.");
         return 0;
     }
     struct JSON* ins = root;
@@ -571,11 +571,11 @@ int import_client_secret(void)
     json_delete(root);
 
     if (g_id[0] == '\0') {
-        script_log("client_secret.json has no client_id");
-        gui_message("client_secret.json has no client_id.");
+        script_log("client_secret.json에 client_id가 없음");
+        gui_message("client_secret.json에 client_id가 없습니다.");
         return 0;
     }
-    script_log("client secret imported");
+    script_log("클라이언트 보안 비밀번호를 가져옴");
     return 1;
 }
 
@@ -589,17 +589,17 @@ int ask_new_passphrase(void)
 {
     char first[PASSN];
     char again[PASSN];
-    gui_keyboard(first, "New passphrase (8+ characters)", PASSN);
+    gui_keyboard(first, "새 암호 (8자 이상)", PASSN);
     if (first[0] == '\0') {
         return 0;
     }
     if (strlen(first) < 8) {
-        gui_message("That passphrase is too short.\nUse at least 8 characters — a short one\nis guessed in seconds by anyone holding\nthe file.");
+        gui_message("암호가 너무 짧습니다.\n8자 이상으로 정하십시오. 짧은 암호는\n파일을 가진 사람이 몇 초 만에\n알아낼 수 있습니다.");
         return 0;
     }
-    gui_keyboard(again, "Type it again", PASSN);
+    gui_keyboard(again, "암호를 한 번 더 입력", PASSN);
     if (strcmp(first, again) != 0) {
-        gui_message("The two passphrases did not match.\nNothing was changed.");
+        gui_message("두 암호가 일치하지 않습니다.\n아무것도 바꾸지 않았습니다.");
         return 0;
     }
     strcpy(g_pass, first);
@@ -626,7 +626,7 @@ int vault_bootstrap(void)
         jget(j, "refresh_token", g_rtoken, TOKN);
         json_delete(j);
         if (g_rtoken[0] != '\0') {
-            script_log("carrying the old plaintext refresh token into the vault");
+            script_log("예전 평문 refresh 토큰을 보관 파일로 옮김");
         }
     }
 
@@ -634,7 +634,7 @@ int vault_bootstrap(void)
      * doing, so the honest trade-off is put to them here rather than buried in
      * a menu. Both branches are real answers — the default is not a mistake. */
     g_pass[0] = '\0';
-    if (gui_confirm("Protect the saved sign-in with a\npassphrase, typed on every run?\n\nWithout one it is still encrypted and\ntied to this console, but other homebrew\nhere could unseal it.")) {
+    if (gui_confirm("저장된 로그인 정보를 암호로 보호하시겠습니까?\n(실행할 때마다 암호를 입력합니다)\n\n암호가 없어도 암호화되어 이 본체에\n묶이지만, 이 본체의 다른 홈브류가\n풀어 볼 수 있습니다.")) {
         ask_new_passphrase();
     }
 
@@ -654,8 +654,8 @@ int vault_bootstrap(void)
         removed = removed + 1;
     }
     if (removed > 0) {
-        script_log("plaintext credential files deleted");
-        gui_message("Credentials moved into\nconfig/gdrive.vault (encrypted, tied to\nthis console).\n\nclient_secret.json has been deleted —\nit is inside the vault now. Keep your\nown copy off-console if you want one.");
+        script_log("평문 인증 정보 파일 삭제함");
+        gui_message("인증 정보를 config/gdrive.vault로\n옮겼습니다 (암호화되어 이 본체에 묶임).\n\nclient_secret.json은 이제 보관 파일 안에\n있으므로 삭제했습니다. 사본이 필요하면\n본체 밖에 따로 보관하십시오.");
     }
     return 1;
 }
@@ -691,7 +691,7 @@ int refresh_access(void)
             jget(j, "refresh_token", rotated, TOKN);
             if (rotated[0] != '\0' && strcmp(rotated, g_rtoken) != 0) {
                 strcpy(g_rtoken, rotated);
-                script_log("google rotated the refresh token; re-sealing the vault");
+                script_log("Google이 refresh 토큰을 교체함, 보관 파일을 다시 봉인");
                 vault_write();
             }
         }
@@ -709,8 +709,8 @@ int device_flow(void)
     struct JSON* d = post_form(DEVICE_CODE_URL, form);
     if (!jhas(d, "device_code")) {
         json_delete(d);
-        script_log("device-code request returned no device_code");
-        gui_message("Could not start Google sign-in.\nCheck Wi-Fi and that the Drive API is\nenabled for your Google project.");
+        script_log("기기 코드 요청 결과에 device_code가 없음");
+        gui_message("Google 로그인을 시작할 수 없습니다.\nWi-Fi 연결과 Google 프로젝트에서\nDrive API가 사용 설정되어 있는지 확인하십시오.");
         return 0;
     }
 
@@ -748,14 +748,14 @@ int device_flow(void)
     /* Every line stays short so StringUtils::wrap keeps this exact layout
      * instead of re-flowing (or clipping) a too-wide line. */
     char intro[700];
-    sprintf(intro, "Sign in to Google Drive:\n1. On a phone or PC, open:\n%s\n2. Enter this code:\n%s\nKeep this open while it waits.", vshort, ucode);
+    sprintf(intro, "Google Drive에 로그인하십시오.\n1. 휴대폰이나 PC에서 다음 주소를 엽니다:\n%s\n2. 다음 코드를 입력합니다:\n%s\n로그인이 끝날 때까지 이 화면을 닫지 마십시오.", vshort, ucode);
 
     /* The log pane keeps both of these on screen for the whole poll, so the URL
      * and the code are still readable after the card is dismissed. */
     char logline[320];
-    sprintf(logline, "sign-in url: %s", vurl);
+    sprintf(logline, "로그인 주소: %s", vurl);
     script_log(logline);
-    sprintf(logline, "sign-in code: %s", ucode);
+    sprintf(logline, "로그인 코드: %s", ucode);
     script_log(logline);
 
     gui_message(intro);
@@ -764,7 +764,7 @@ int device_flow(void)
      * and cancel hint, so keep it to a short reminder of the code (the modal
      * above already carried the full instructions). */
     char status[128];
-    sprintf(status, "code %s  at  %s", ucode, vshort);
+    snprintf(status, 128, "코드 %s  주소 %s", ucode, vshort);
     gui_status(status);
 
     char pollform[3072];
@@ -784,12 +784,12 @@ int device_flow(void)
             /* A failed seal is not a failed sign-in: this run has its access
              * token and can upload. Only the next run pays, by signing in again. */
             if (vault_write()) {
-                script_log("signed in; refresh token sealed");
-                gui_message("Signed in to Google Drive.");
+                script_log("로그인 완료, refresh 토큰 봉인함");
+                gui_message("Google Drive에 로그인했습니다.");
             }
             else {
-                script_log("signed in, but the vault could not be written");
-                gui_message("Signed in to Google Drive.\n\nThe sign-in could not be saved, so the\nnext run will ask you to sign in again.");
+                script_log("로그인했지만 보관 파일을 쓰지 못함");
+                gui_message("Google Drive에 로그인했습니다.\n\n로그인 정보를 저장하지 못해서\n다음에 실행할 때 다시 로그인해야 합니다.");
             }
             return 1;
         }
@@ -803,26 +803,26 @@ int device_flow(void)
         }
         else if (strcmp(err, "slow_down") == 0) {
             interval = interval + 5; /* Google asked us to back off */
-            sprintf(logline, "google asked us to slow down; polling every %ds", interval);
+            sprintf(logline, "Google이 요청을 늦추라고 함, %d초마다 확인", interval);
             script_log(logline);
         }
         else {
             /* access_denied, expired_token, invalid_client, ... */
             char m[128];
             if (err[0] != '\0') {
-                sprintf(m, "Google sign-in failed: %s", err);
+                sprintf(m, "Google 로그인에 실패했습니다: %s", err);
             }
             else {
-                sprintf(m, "Google sign-in failed.");
+                sprintf(m, "Google 로그인에 실패했습니다.");
             }
             script_log(m);
             gui_message(m);
             return 0;
         }
     }
-    sprintf(logline, "sign-in timed out after %ds", waited);
+    sprintf(logline, "로그인 시간 초과 (%d초 경과)", waited);
     script_log(logline);
-    gui_message("Google sign-in timed out. Try again.");
+    gui_message("Google 로그인 시간이 초과되었습니다. 다시 시도하십시오.");
     return 0;
 }
 
@@ -842,14 +842,14 @@ int ensure_signed_in(void)
     }
 
     if (g_rtoken[0] != '\0') {
-        gui_status("Signing in to Google Drive...");
-        script_log("refreshing the stored access token");
+        gui_status("Google Drive에 로그인하는 중...");
+        script_log("저장된 액세스 토큰 갱신 중");
         if (refresh_access()) {
-            script_log("signed in (stored token)");
+            script_log("로그인 완료 (저장된 토큰)");
             return 1;
         }
         /* revoked at Google, or rotated out from under us */
-        script_log("stored token rejected — signing in again");
+        script_log("저장된 토큰이 거부됨 — 다시 로그인");
     }
     return device_flow();
 }
@@ -862,7 +862,7 @@ int ensure_signed_in(void)
  * even when the network call fails — with the manual step spelled out. */
 int revoke_access(void)
 {
-    if (!gui_confirm("Sign out of Google Drive?\n\nThe saved sign-in is revoked at Google\nand deleted from this console. Backups\nalready in Drive are left alone.")) {
+    if (!gui_confirm("Google Drive에서 로그아웃하시겠습니까?\n\n저장된 로그인 권한을 Google에서 취소하고\n이 본체에서도 삭제합니다. 이미 Drive에\n올라간 백업은 그대로 둡니다.")) {
         return 0;
     }
 
@@ -877,8 +877,8 @@ int revoke_access(void)
             char* rh  = NULL;
             int n     = 0;
             sprintf(form, "token=%s", te);
-            gui_status("Revoking the token at Google...");
-            script_log("revoking the refresh token");
+            gui_status("Google에서 토큰 권한을 취소하는 중...");
+            script_log("refresh 토큰 권한 취소 중");
             status = web_request("POST", REVOKE_URL, "Content-Type: application/x-www-form-urlencoded",
                 form, strlen(form), &out, &n, &rh);
             if (out != NULL) {
@@ -891,20 +891,20 @@ int revoke_access(void)
         else {
             /* Deleting the vault below still happens: local removal is the half
              * we control, and leaving the credential in place would be worse. */
-            script_log("the encoded token does not fit the revoke form buffer");
+            script_log("인코딩한 토큰이 권한 취소 요청 버퍼에 들어가지 않음");
         }
         free(te);
     }
 
     vault_forget();
     if (status == 200) {
-        script_log("token revoked at google; vault deleted");
-        gui_message("Signed out. The token is revoked at\nGoogle and the vault is deleted.");
+        script_log("Google에서 토큰 권한 취소, 보관 파일 삭제함");
+        gui_message("로그아웃했습니다. Google에서 토큰 권한을\n취소했고 보관 파일도 삭제했습니다.");
     }
     else {
         char msg[256];
-        sprintf(msg, "The vault is deleted from this console,\nbut Google did not confirm the revoke\n(HTTP %d).\n\nRevoke it by hand at\nmyaccount.google.com/permissions", status);
-        script_log("vault deleted, but the revoke was not confirmed");
+        sprintf(msg, "이 본체의 보관 파일은 삭제했지만\nGoogle이 권한 취소를 확인해 주지 않았습니다\n(HTTP %d).\n\n다음 주소에서 직접 권한을 취소하십시오:\nmyaccount.google.com/permissions", status);
+        script_log("보관 파일은 삭제했지만 권한 취소는 확인되지 않음");
         gui_message(msg);
     }
     return 1;
@@ -914,10 +914,10 @@ int revoke_access(void)
 int security_menu(void)
 {
     char* opts[3];
-    opts[0] = "Set or change passphrase";
-    opts[1] = "Remove passphrase";
-    opts[2] = "Sign out (revoke access)";
-    int c   = gui_pick_one("Security", opts, 3);
+    opts[0] = "암호 설정 또는 변경";
+    opts[1] = "암호 제거";
+    opts[2] = "로그아웃 (접근 권한 취소)";
+    int c   = gui_pick_one("보안", opts, 3);
     if (c < 0) {
         return 0;
     }
@@ -929,7 +929,7 @@ int security_menu(void)
             return 0;
         }
         if (vault_write()) {
-            gui_message("Passphrase set. You will be asked for it\neach time this script runs.\n\nThere is no way to recover it: if you\nforget it, sign out and sign in again.");
+            gui_message("암호를 설정했습니다. 이 스크립트를\n실행할 때마다 암호를 묻습니다.\n\n암호는 되찾을 방법이 없습니다. 잊어버리면\n로그아웃한 뒤 다시 로그인하십시오.");
         }
         else {
             /* the vault on the card still wants the old passphrase */
@@ -940,10 +940,10 @@ int security_menu(void)
 
     if (c == 1) {
         if (g_pass[0] == '\0') {
-            gui_message("This vault has no passphrase.");
+            gui_message("이 보관 파일에는 암호가 없습니다.");
             return 0;
         }
-        if (!gui_confirm("Remove the passphrase?\n\nThe vault stays encrypted and tied to\nthis console, but other homebrew on this\nconsole would be able to unseal it.")) {
+        if (!gui_confirm("암호를 제거하시겠습니까?\n\n보관 파일은 계속 암호화되어 이 본체에\n묶여 있지만, 이 본체의 다른 홈브류가\n풀어 볼 수 있게 됩니다.")) {
             return 0;
         }
         char saved[PASSN];
@@ -953,7 +953,7 @@ int security_menu(void)
             strcpy(g_pass, saved);
         }
         else {
-            gui_message("Passphrase removed.");
+            gui_message("암호를 제거했습니다.");
         }
         return 0;
     }
@@ -1047,10 +1047,10 @@ char* ensure_folder(char* name, char* parentId)
      * the transcript in one line per title */
     char line[576];
     if (cid[0] != '\0') {
-        sprintf(line, "drive: created folder \"%s\"", name);
+        sprintf(line, "drive: 폴더 만듦 \"%s\"", name);
     }
     else {
-        sprintf(line, "drive: could not create folder \"%s\"", name);
+        sprintf(line, "drive: 폴더를 만들 수 없음 \"%s\"", name);
     }
     script_log(line);
     return strdup(cid);
@@ -1071,7 +1071,7 @@ char* find_existing_file(char* name, char* folderId)
  * PUT the bytes (streamed from SD). 1 on success. */
 int upload_zip(char* zipPath, char* zipName, char* folderId)
 {
-    progress_note("looking for an earlier copy on Drive");
+    progress_note("Drive에 이전 사본이 있는지 찾는 중");
     char* existing = find_existing_file(zipName, folderId);
 
     char h[AUTHN + 128];
@@ -1083,10 +1083,10 @@ int upload_zip(char* zipPath, char* zipName, char* folderId)
     char* rh  = NULL;
     int n     = 0;
 
-    progress_note("opening the upload session");
+    progress_note("업로드 세션을 여는 중");
     if (existing[0] != '\0') {
         /* update in place — metadata stays as-is, so an empty JSON body */
-        script_log("  replacing the copy already on Drive");
+        script_log("  Drive에 있는 사본을 교체함");
         sprintf(url, "%s/%s?uploadType=resumable", UPLOAD_URL, existing);
         sprintf(body, "{}");
         web_request("PATCH", url, h, body, strlen(body), &out, &n, &rh);
@@ -1116,7 +1116,7 @@ int upload_zip(char* zipPath, char* zipName, char* folderId)
         free(rh);
     }
     if (loc[0] == '\0') {
-        script_log("  no resumable upload session (token expired? quota?)");
+        script_log("  이어 올리기 세션 없음 (토큰 만료? 용량 초과?)");
         return 0;
     }
 
@@ -1134,7 +1134,7 @@ int upload_zip(char* zipPath, char* zipName, char* folderId)
     if (!ok) {
         char line[96];
         /* negative = transport error, positive = the HTTP status Drive sent */
-        sprintf(line, "  upload rejected (code %d)", put);
+        sprintf(line, "  업로드 거부됨 (코드 %d)", put);
         script_log(line);
     }
     return ok;
@@ -1172,7 +1172,7 @@ int sync_backup(char* titleName, char* backupPath, char* backupName, char* rootI
     progress_note(backupName);
     if (zip_dir(backupPath, g_tmp_zip) != 0) {
         remove(g_tmp_zip);
-        script_log("  zip failed (out of space, or cancelled)");
+        script_log("  압축 실패 (공간 부족 또는 취소)");
         return 0;
     }
     int zkb = 0;
@@ -1180,14 +1180,14 @@ int sync_backup(char* titleName, char* backupPath, char* backupName, char* rootI
     if (zbytes > 0) {
         zkb = zbytes / 1024;
     }
-    sprintf(st, "  zipped %d KB", zkb);
+    sprintf(st, "  압축 완료 %d KB", zkb);
     script_log(st);
 
-    progress_note("finding the title's Drive folder");
+    progress_note("타이틀의 Drive 폴더를 찾는 중");
     char* folderId = ensure_folder(titleName, rootId);
     int ok         = 0;
     if (folderId[0] == '\0') {
-        script_log("  could not create the title's Drive folder");
+        script_log("  타이틀의 Drive 폴더를 만들 수 없음");
     }
     else {
         char zipName[320];
@@ -1198,10 +1198,10 @@ int sync_backup(char* titleName, char* backupPath, char* backupName, char* rootI
     remove(g_tmp_zip);
 
     if (ok) {
-        script_log("  uploaded");
+        script_log("  업로드 완료");
     }
     else {
-        script_log("  UPLOAD FAILED");
+        script_log("  업로드 실패");
     }
     return ok;
 }
@@ -1220,7 +1220,7 @@ int sync_title(int idx, char* rootId, int* done, int* failed, int lvl)
         return 0;
     }
     char st[512];
-    sprintf(st, "== %s (%d backup(s))", name, d->count);
+    sprintf(st, "== %s (백업 %d개)", name, d->count);
     script_log(st);
 
     int i;
@@ -1266,7 +1266,7 @@ void sync_one_backup(char* rootId, int* done, int* failed)
     char* names[MAX_PICK];
     int n = 0;
     int i;
-    progress_note("looking for titles with backups");
+    progress_note("백업이 있는 타이틀을 찾는 중");
     for (i = 0; i < total && n < MAX_PICK; i++) {
         if (title_has_save(i) && title_has_backups(i)) {
             idxs[n]  = i;
@@ -1275,12 +1275,12 @@ void sync_one_backup(char* rootId, int* done, int* failed)
         }
     }
     if (n == 0) {
-        script_log("no title on this console has a backup to upload");
-        gui_message("No backups found on the SD card to upload.");
+        script_log("업로드할 백업이 있는 타이틀이 없음");
+        gui_message("SD 카드에 업로드할 백업이 없습니다.");
         return;
     }
 
-    int tpick = gui_pick_one("Pick a title", names, n);
+    int tpick = gui_pick_one("타이틀 선택", names, n);
     if (tpick >= 0) {
         int idx    = idxs[tpick];
         char* base = title_backup_path(idx, 0);
@@ -1294,7 +1294,7 @@ void sync_one_backup(char* rootId, int* done, int* failed)
                 basename_of(d->files[k], tmp, 256);
                 bnames[k] = strdup(tmp);
             }
-            int bpick = gui_pick_one("Pick a backup", bnames, bn);
+            int bpick = gui_pick_one("백업 선택", bnames, bn);
             if (bpick >= 0) {
                 if (sync_backup(names[tpick], d->files[bpick], bnames[bpick], rootId)) {
                     *done = *done + 1;
@@ -1336,27 +1336,27 @@ int main(int argc, char** argv)
 
     char* opts[4];
     int nopts        = 0;
-    opts[nopts++]    = "All titles";
+    opts[nopts++]    = "모든 타이틀";
     int thisTitleRow = -1;
     if (haveSel) {
         thisTitleRow  = nopts;
-        opts[nopts++] = "This title";
+        opts[nopts++] = "선택한 타이틀";
     }
     int oneBackupRow = nopts;
-    opts[nopts++]    = "One backup...";
+    opts[nopts++]    = "백업 하나 선택...";
     int securityRow  = nopts;
-    opts[nopts++]    = "Security...";
+    opts[nopts++]    = "보안...";
 
     /* The mode picker comes before the Drive folders are touched, so reaching
      * Security (in particular signing out) costs no network round trip and works
      * even when Drive itself is misbehaving. */
-    int choice = gui_pick_one("Sync to Google Drive", opts, nopts);
+    int choice = gui_pick_one("Google Drive로 동기화", opts, nopts);
     if (choice < 0) {
-        script_log("cancelled at the mode picker");
+        script_log("모드 선택에서 취소함");
         return 0;
     }
     char pick[64];
-    sprintf(pick, "mode: %s", opts[choice]);
+    sprintf(pick, "모드: %s", opts[choice]);
     script_log(pick);
 
     if (choice == securityRow) {
@@ -1364,14 +1364,14 @@ int main(int argc, char** argv)
         return 0;
     }
 
-    gui_status("Preparing the Drive folder...");
-    script_log("preparing Checkpoint/<console> on Drive");
+    gui_status("Drive 폴더를 준비하는 중...");
+    script_log("Drive에 Checkpoint/<본체> 폴더 준비 중");
     /* Claims the phase bar before any transfer starts, so the row is on screen
      * with a stage under it rather than appearing blank at the first zip. */
-    progress_note("preparing the Drive folder");
+    progress_note("Drive 폴더 준비 중");
     char* cpId = ensure_folder("Checkpoint", "root");
     if (cpId[0] == '\0') {
-        gui_message("Signed in, but could not create the\n\"Checkpoint\" folder in Google Drive.");
+        gui_message("로그인은 했지만 Google Drive에\n\"Checkpoint\" 폴더를 만들 수 없습니다.");
         free(cpId);
         return 1;
     }
@@ -1382,7 +1382,7 @@ int main(int argc, char** argv)
     free(cpId);
     if (rootId[0] == '\0') {
         char msg[128];
-        sprintf(msg, "Signed in, but could not create the\n\"Checkpoint/%s\" folder in Google Drive.", g_platform);
+        sprintf(msg, "로그인은 했지만 Google Drive에\n\"Checkpoint/%s\" 폴더를 만들 수 없습니다.", g_platform);
         gui_message(msg);
         free(rootId);
         return 1;
@@ -1397,17 +1397,17 @@ int main(int argc, char** argv)
         int total = titles_count();
         int i;
         int eligible = 0;
-        progress_note("looking for titles with backups");
+        progress_note("백업이 있는 타이틀을 찾는 중");
         for (i = 0; i < total; i++) {
             if (title_has_save(i) && title_has_backups(i)) {
                 eligible = eligible + 1;
             }
         }
         char line[96];
-        sprintf(line, "all titles: %d of %d have backups to upload", eligible, total);
+        sprintf(line, "업로드할 백업이 있는 타이틀: %d개 (전체 %d개)", eligible, total);
         script_log(line);
 
-        progress_begin(0, "Titles", eligible);
+        progress_begin(0, "타이틀", eligible);
         int seen = 0;
         for (i = 0; i < total; i++) {
             if (title_has_save(i) && title_has_backups(i)) {
@@ -1424,8 +1424,8 @@ int main(int argc, char** argv)
             sync_title(idx, rootId, &done, &failed, 0);
         }
         else {
-            script_log("the selected title is not in the catalog");
-            gui_message("The selected title was not found.");
+            script_log("선택한 타이틀이 목록에 없음");
+            gui_message("선택한 타이틀을 찾을 수 없습니다.");
         }
     }
     else if (choice == oneBackupRow) {
@@ -1437,7 +1437,7 @@ int main(int argc, char** argv)
     progress_clear();
 
     char summary[128];
-    sprintf(summary, "Done. Uploaded %d, failed %d.", done, failed);
+    sprintf(summary, "완료했습니다. 업로드 %d개, 실패 %d개.", done, failed);
     script_log(summary);
     gui_message(summary);
     return failed ? 1 : 0;
