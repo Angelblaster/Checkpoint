@@ -748,7 +748,7 @@ int device_flow(void)
     /* Every line stays short so StringUtils::wrap keeps this exact layout
      * instead of re-flowing (or clipping) a too-wide line. */
     char intro[700];
-    sprintf(intro, "Google Drive에 로그인하십시오.\n1. 휴대폰이나 PC에서 다음 주소를 엽니다:\n%s\n2. 다음 코드를 입력합니다:\n%s\n로그인이 끝날 때까지 이 화면을 닫지 마십시오.", vshort, ucode);
+    sprintf(intro, "Google Drive에 로그인하십시오.\n1. 휴대폰이나 PC에서 다음 주소를 엽니다:\n%s\n2. 다음 코드를 입력합니다:\n%s\n확인을 누른 뒤 로그인을 마칠 때까지\n스크립트를 종료하지 마십시오.", vshort, ucode);
 
     /* The log pane keeps both of these on screen for the whole poll, so the URL
      * and the code are still readable after the card is dismissed. */
