@@ -1195,6 +1195,10 @@
     "ru": "Ошибка",
     "ko": "오류"
   },
+  "common.ok": {
+    "en": "OK",
+    "ko": "확인"
+  },
   "overlay.choose": {
     "en": "Choose",
     "it": "Scegli",

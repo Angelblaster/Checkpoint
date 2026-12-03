@@ -36,7 +36,7 @@ ErrorOverlay::ErrorOverlay(Screen& screen, Result mres, const std::string& mtext
     // hasHeader: reserve the band the "Error: 0x..." line draws into.
     layout = ModalChrome::fitText(text, ModalChrome::TEXT_SIZE, true);
     button = std::make_unique<Clickable>(
-        ModalChrome::BTN_WIDE_X, layout.btnY, ModalChrome::BTN_WIDE_W, ModalChrome::BTN_H, COLOR_BG, COLOR_WHITE, "OK", true);
+        ModalChrome::BTN_WIDE_X, layout.btnY, ModalChrome::BTN_WIDE_W, ModalChrome::BTN_H, COLOR_BG, COLOR_WHITE, i18n::t("common.ok"), true);
     button->selected(true);
 }
 

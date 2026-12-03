@@ -117,7 +117,7 @@ ScriptMessageOverlay::ScriptMessageOverlay(Screen& screen, std::string text)
 void ScriptMessageOverlay::drawBody(int bodyY) const
 {
     drawWrappedBody(mText, bodyY);
-    drawButton(INNER_X, INNER_W, "OK", true);
+    drawButton(INNER_X, INNER_W, i18n::t("common.ok"), true);
 }
 
 std::string ScriptMessageOverlay::hints(void) const
@@ -125,7 +125,7 @@ std::string ScriptMessageOverlay::hints(void) const
     // Only this dialog's own keys: the log scroll hint sits on the tile's hint
     // line, which the card does not reach, so every script dialog's hint line
     // is about the dialog and nothing else.
-    return UiKit::buttonGlyph("A") + " OK";
+    return UiKit::buttonGlyph("A") + " " + i18n::t("common.ok");
 }
 
 void ScriptMessageOverlay::handleInput(const InputState& input)

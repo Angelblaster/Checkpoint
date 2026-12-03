@@ -27,6 +27,7 @@
 #include "InfoOverlay.hpp"
 #include "ModalChrome.hpp"
 #include "gfxutils.hpp"
+#include "i18n.hpp"
 
 InfoOverlay::InfoOverlay(Screen& screen, const std::string& mtext) : Overlay(screen)
 {
@@ -35,7 +36,7 @@ InfoOverlay::InfoOverlay(Screen& screen, const std::string& mtext) : Overlay(scr
     text   = mtext;
     layout = ModalChrome::fitText(text);
     button = std::make_unique<Clickable>(
-        ModalChrome::BTN_WIDE_X, layout.btnY, ModalChrome::BTN_WIDE_W, ModalChrome::BTN_H, COLOR_SURFACE, COLOR_TEXT, "OK", true);
+        ModalChrome::BTN_WIDE_X, layout.btnY, ModalChrome::BTN_WIDE_W, ModalChrome::BTN_H, COLOR_SURFACE, COLOR_TEXT, i18n::t("common.ok"), true);
     button->selected(true);
 }
 
