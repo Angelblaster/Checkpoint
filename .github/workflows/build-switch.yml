@@ -26,12 +26,18 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Install Switch dependencies
+      # The devkita64 image already ships every package below. Only reach
+      # pkg.devkitpro.org when one is missing: the server often answers CI
+      # runners with HTTP 403, which would fail an otherwise good build.
+      - name: Install Switch dependencies (only if missing)
         run: |
-          dkp-pacman -Syu --noconfirm --needed \
-            libnx switch-pkg-config deko3d uam \
-            switch-harfbuzz switch-freetype switch-libjpeg-turbo \
-            switch-curl switch-mbedtls switch-zlib
+          PKGS="libnx switch-pkg-config deko3d uam switch-harfbuzz switch-freetype switch-libjpeg-turbo switch-curl switch-mbedtls switch-zlib"
+          if dkp-pacman -Q $PKGS >/dev/null 2>&1; then
+            echo "All Switch dependencies are already in the image:"
+            dkp-pacman -Q $PKGS
+          else
+            dkp-pacman -Sy --noconfirm --needed $PKGS
+          fi
 
       - name: Validate i18n.json (Korean entries)
         run: |
